@@ -127,6 +127,7 @@ const publicationImages = {
   ],
 
   "nuclear-medicine": [
+    "1797745955641-f3895fec-f392-4a23-9343-318937a93246.png",
     "1797745859576-516ecc9b-6867-40f3-b1fb-63960343315d.png",
     "1797745769356-43df2f91-f5aa-4180-9d3f-5f5e95890a4c.png",
     "nm-multidisplinities.png",
