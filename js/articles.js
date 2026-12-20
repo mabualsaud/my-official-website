@@ -127,6 +127,7 @@ const publicationImages = {
   ],
 
   "nuclear-medicine": [
+    "1797745769356-43df2f91-f5aa-4180-9d3f-5f5e95890a4c.png",
     "nm-multidisplinities.png",
     "28-radiology-capital-asset-transfer.jpg",
     "27-verbal-vs-email-handover.jpg",
