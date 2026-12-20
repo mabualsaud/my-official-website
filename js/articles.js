@@ -44,6 +44,7 @@ const publicationImages = {
   ],
 
   "digital-transformation": [
+    "1797745112598-4de42955-48a7-44fe-93ca-d1dec053f189.png",
     "back-end.jpg",
     "front-end.jpg",
     "full-stack.png",
