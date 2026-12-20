@@ -13,8 +13,6 @@ const publicationImages = {
   // 15-strategic-plan-board-visual.jpg
   // 17-executive-meeting-visual.jpg
   leadership: [
-    "1797746028966-81446d2f-f947-478d-96e3-70222b1a2a10.png",
-    "1797745048048-17434cc9-b255-4249-bcd9-70f8e9359f4f.png",
     "change-mangement.png",
     "advisory-consultancy.jpg",
     "aramco-skills.png",
@@ -45,11 +43,6 @@ const publicationImages = {
   ],
 
   "digital-transformation": [
-    "1797745482716-361ff3fa-5c4c-4c24-9302-0782f5e39a3e.png",
-    "1797745406429-52e59e70-b589-43f8-b59b-d7017f9c23e3-1.png",
-    "1797745328649-251ff3ba-4666-4026-8cf9-4d26a1940d74.png",
-    "1797745247763-9e31670c-0665-440a-9d17-38f346748cc3.png",
-    "1797745112598-4de42955-48a7-44fe-93ca-d1dec053f189.png",
     "back-end.jpg",
     "front-end.jpg",
     "full-stack.png",
@@ -79,10 +72,6 @@ const publicationImages = {
   ],
 
  ai: [
-    "1797746558965-fc858967-0e72-49e9-a70b-eb871f6105b0.png",
-    "1797746254198-dddf1ecc-c743-4710-92c8-2f88af25e999.png",
-    "1797746180737-79deba31-e7f3-4149-b25c-abacfb98ad7e.png",
-    "1797745590789-11e6834c-31ad-47c5-9b97-dde67adf78bc.png",
   "ai-audit.jpg",
   "30-ai-medical-safety-governance-visual.jpg",
   "29-ai-medical-safety-governance.jpg",
@@ -131,9 +120,6 @@ const publicationImages = {
   ],
 
   "nuclear-medicine": [
-    "1797745955641-f3895fec-f392-4a23-9343-318937a93246.png",
-    "1797745859576-516ecc9b-6867-40f3-b1fb-63960343315d.png",
-    "1797745769356-43df2f91-f5aa-4180-9d3f-5f5e95890a4c.png",
     "nm-multidisplinities.png",
     "28-radiology-capital-asset-transfer.jpg",
     "27-verbal-vs-email-handover.jpg",
@@ -249,3 +235,69 @@ document.addEventListener("keydown", (event) => {
     closeLightbox();
   }
 });
+
+// ======================================================================
+// 4. FLOATING CATEGORY NAVIGATION
+// ======================================================================
+
+const floatingNav = document.getElementById("floating-category-nav");
+const floatingNavToggle = floatingNav?.querySelector(".category-nav-toggle");
+const floatingNavClose = floatingNav?.querySelector(".category-nav-close");
+const floatingNavLinks = [...(floatingNav?.querySelectorAll('a[href^="#"]') || [])];
+
+function setFloatingNav(open) {
+  if (!floatingNav || !floatingNavToggle) return;
+  floatingNav.classList.toggle("is-open", open);
+  floatingNavToggle.setAttribute("aria-expanded", String(open));
+}
+
+floatingNavToggle?.addEventListener("click", () => {
+  setFloatingNav(!floatingNav.classList.contains("is-open"));
+});
+
+floatingNavClose?.addEventListener("click", () => {
+  setFloatingNav(false);
+  floatingNavToggle?.focus();
+});
+
+floatingNavLinks.forEach((link) => {
+  link.addEventListener("click", () => setFloatingNav(false));
+});
+
+document.addEventListener("click", (event) => {
+  if (floatingNav?.classList.contains("is-open") && !floatingNav.contains(event.target)) {
+    setFloatingNav(false);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && floatingNav?.classList.contains("is-open")) {
+    setFloatingNav(false);
+    floatingNavToggle?.focus();
+  }
+});
+
+const observedSections = floatingNavLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if (observedSections.length) {
+  const updateActiveSection = () => {
+    const marker = window.innerHeight * 0.38;
+    let current = observedSections[0];
+
+    observedSections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= marker) current = section;
+    });
+
+    floatingNavLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${current.id}`;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  updateActiveSection();
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+}
