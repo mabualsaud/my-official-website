@@ -198,12 +198,28 @@
         <p>Select any visual to view it in full size.</p>
       </section>
 
-      <aside aria-label="Page navigation" class="semantic-structure">
+      <aside aria-label="Page navigation" class="semantic-structure floating-category-nav" id="floating-category-nav">
+        <button
+          aria-controls="main-navigation"
+          aria-expanded="false"
+          aria-label="Open publication sections"
+          class="category-nav-toggle"
+          type="button"
+        >
+          <i aria-hidden="true" class="fa-solid fa-compass"></i>
+          <span>Sections</span>
+        </button>
         <nav
           aria-label="Publication categories"
           class="category-navigation"
           id="main-navigation"
         >
+          <div class="category-navigation-heading">
+            <span>Explore sections</span>
+            <button aria-label="Close publication sections" class="category-nav-close" type="button">
+              <i aria-hidden="true" class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
           <ul class="semantic-nav-list">
             <li><a href="#executive-leadership">Executive Leadership</a></li>
             <li><a href="#digital-transformation">Digital Transformation &amp; Software Engineering</a></li>
