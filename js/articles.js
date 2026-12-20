@@ -79,6 +79,7 @@ const publicationImages = {
   ],
 
  ai: [
+    "1797746180737-79deba31-e7f3-4149-b25c-abacfb98ad7e.png",
     "1797745590789-11e6834c-31ad-47c5-9b97-dde67adf78bc.png",
   "ai-audit.jpg",
   "30-ai-medical-safety-governance-visual.jpg",
