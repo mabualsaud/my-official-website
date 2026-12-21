@@ -60,4 +60,9 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://mabualsaud.github.io/my-official-website/html/leadership_articles.html</loc></url>
+  <url><loc>https://mabualsaud.github.io/my-official-website/html/digital_transformation_articles.html</loc></url>
+  <url><loc>https://mabualsaud.github.io/my-official-website/html/ai_articles.html</loc></url>
+  <url><loc>https://mabualsaud.github.io/my-official-website/html/epic_articles.html</loc></url>
+  <url><loc>https://mabualsaud.github.io/my-official-website/html/nuclear_medicine_articles.html</loc></url>
 </urlset>
