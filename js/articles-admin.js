@@ -38,6 +38,7 @@
   const excludedPublicationImages = new Set([
     "articles/leadership/09-prayer-for-noble-character.jpg",
     "articles/nuclear-medicine/04-radiopharmaceutical-quality-control.jpg",
+    "articles/ai/28-clinical-reasoning-vs-medical-llm.jpg",
   ]);
   const epicPriority = [
     "01-jhah-epic-nuclear-medicine-project.jpg",
@@ -65,7 +66,7 @@
   panel.className = "articles-admin-panel";
   panel.setAttribute("aria-labelledby", "articles-admin-title");
   panel.innerHTML = `
-    <h2 id="articles-admin-title">إدارة صور المقالات</h2>
+    <h2 id="articles-admin-title">إدارة المقالات والمحتوى</h2>
     <p>أدخلي رمز GitHub الخاص بك. سيبقى الرمز في هذه الجلسة فقط ولن يظهر لزوار الموقع.</p>
     <div class="admin-login-row">
       <input class="admin-token-input" type="password" autocomplete="off"
@@ -81,7 +82,18 @@
   `;
 
   const firstCategory = document.querySelector(".category-section");
-  firstCategory?.parentNode.insertBefore(panel, firstCategory);
+  const staticGallery = document.querySelector(".cards[data-publication-gallery]");
+  const panelAnchor = firstCategory || staticGallery;
+  if (panelAnchor) panelAnchor.parentNode.insertBefore(panel, panelAnchor);
+  else (document.querySelector("main") || document.body).prepend(panel);
+  if (document.querySelector(".publication-library")) {
+    document.querySelectorAll(".category-section,.floating-category-nav,.gallery-heading,.channel-hero").forEach((element) => { element.style.display = "none"; });
+  }
+  if (staticGallery) {
+    const adminStyle = document.createElement("style");
+    adminStyle.textContent = `.articles-admin-panel{margin:24px 0;padding:20px;border:1px solid #334155;border-radius:16px;background:#0b1528;color:#fff;direction:rtl}.articles-admin-panel h2{margin:0 0 10px;font-size:22px}.articles-admin-panel p{color:#cbd5e1;margin:0 0 14px}.admin-login-row{display:flex;gap:8px;flex-wrap:wrap}.admin-token-input{flex:1;min-width:160px;padding:12px;border:1px solid #475569;border-radius:8px;background:#111f34;color:#fff;font:inherit;direction:ltr}.admin-login-button,.category-upload-button{padding:10px 15px;border:1px solid #38bdf8;border-radius:10px;background:#12334b;color:#e0f2fe;font:inherit;font-weight:700;cursor:pointer;margin:4px}.admin-login-button[hidden],.admin-login-row[hidden]{display:none!important}.admin-login-button:disabled,.category-upload-button:disabled{opacity:.6;cursor:wait}.admin-status{margin-top:10px;color:#7dd3fc}.admin-status.is-error{color:#fca5a5}.card .article-edit-button{align-self:stretch;margin:10px 12px 14px}.category-admin-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}`;
+    document.head.appendChild(adminStyle);
+  }
 
   const tokenInput = panel.querySelector(".admin-token-input");
   const loginButton = panel.querySelector(".admin-login-button");
@@ -214,6 +226,19 @@
     },
   };
   const officialBase = "https://mabualsaud.github.io/my-official-website/";
+  const digitalChannelBase = "https://mabualsaud.github.io/Mai-Abu-Al-Saud-Professional-Digital-Channel-/";
+  const digitalChannelTitle = "Mai Abu Al Saud | Professional Digital Knowledge Channel";
+  const digitalChannelDescription = "Mai Abu Al Saud's knowledge platform archives scientific, engineering, research and advisory articles on medicine, AI, digital transformation and leadership.";
+  const digitalChannelIntro = {
+    ar: "مرحبًا بكم في منصتي المعرفية الشخصية، التي أوثّق من خلالها أعمالي وخبراتي وإنجازاتي في المجالين الطبي والهندسي، لتكون بوابة معرفية تربط بين هذين العالمين وتفتح آفاقًا للتكامل والابتكار بينهما.",
+    en: "Welcome to my personal knowledge platform, where I document my work, experience, and achievements in medicine and engineering. It serves as a knowledge gateway connecting these two worlds and opening new opportunities for integration and innovation.",
+    archiveAr: "وتضم هذه المنصة أرشيفًا لمقالاتي العلمية والهندسية والمهنية والبحثية والاستشارية المنشورة على صفحتي المهنية في LinkedIn، والتي تمثل امتدادًا لمسيرتي العلمية والأكاديمية والمهنية في المجالات الطبية والهندسية والقيادية.",
+    archiveEn: "This platform brings together an archive of my scientific, engineering, professional, research, and advisory articles published on my professional LinkedIn profile, representing an extension of my scientific, academic, and professional journey across medicine, engineering, and leadership.",
+  };
+  const digitalChannelLegacy = {
+    ar: ["وليكن هذا إرثًا أتركه بعد رحيلي عن هذا العالم، وعلمًا يُنتفع به.", "«فإذا أردت أن تُذكر بعد الموت، فاكتب ما يستحق القراءة، أو افعل ما يستحق الكتابة.»"],
+    en: ["May this be the legacy I leave behind after my departure from this world, and a source of knowledge that continues to benefit others.", "“For if you wish to be remembered after death, write what is worth reading, or do what is worth writing.”"],
+  };
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[character]);
@@ -241,9 +266,17 @@
   const plainArticleText = (html) => new DOMParser().parseFromString(html.replace(/<\/(?:p|div|h[2-4]|li|blockquote|pre)>|<br\s*\/?\s*>/gi, "$& "), "text/html").body.textContent.trim().replace(/\s+/g, " ");
   const repositoryRoot = (repository) => `/repos/${repository.owner}/${repository.name}`;
   const pagePath = (repository) => repository.scriptPath.startsWith("js/") ? "html/articles.html" : "index.html";
+  const categoryPagePath = (folder) => `html/${folder.replace(/-/g, "_")}_articles.html`;
+  const categoryName = (folder, isDigitalChannel = false) => {
+    if (isDigitalChannel && folder === "nuclear-medicine") return "Healthcare & Nuclear Medicine";
+    if (isDigitalChannel && folder === "epic") return "Epic System at JHAH";
+    return categoryNames[folder];
+  };
+  const isChannelRepository = (repository) => repository.name === "Mai-Abu-Al-Saud-Professional-Digital-Channel-";
   const categoryNavigation = (repository, folder, articlePage = false) => {
-    const links = Object.entries(categoryNames).map(([key, label]) => `<a href="../${key}/index.html"${key === folder ? ` class="is-current" aria-current="${articlePage ? "location" : "page"}"` : ""}>${escapeHtml(label)}</a>`).join("");
-    return `<nav class="article-section-navigation" aria-label="Publication categories"><a class="article-index-link" href="../../${pagePath(repository)}">← All Publications</a><div class="article-section-links">${links}</div></nav>`;
+    const links = Object.keys(categoryNames).map((key) => `<a href="${articlePage ? `../../${categoryPagePath(key)}` : categoryPagePath(key).split("/").pop()}"${key === folder ? ` class="is-current" aria-current="${articlePage ? "location" : "page"}"` : ""}>${escapeHtml(categoryName(key, isChannelRepository(repository)))}</a>`).join("");
+    const indexLink = articlePage ? `../../${pagePath(repository)}` : pagePath(repository).startsWith("html/") ? "articles.html" : "../index.html";
+    return `<nav class="article-section-navigation" aria-label="Publication categories"><a class="article-index-link" href="${indexLink}">← All Publications</a><div class="article-section-links">${links}</div></nav>`;
   };
   const readFile = async (repository, path) => {
     try {
@@ -264,27 +297,35 @@
   const libraryStyle = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#020617;color:#e8eef9;font:17px/1.75 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 22px 64px}a{color:#7dd3fc}h1,h2{line-height:1.25}h1{font-size:clamp(2rem,5vw,3.2rem)}.byline{color:#a8b8d0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;list-style:none;padding:0}.card{background:#0b1528;border:1px solid #25334b;border-radius:16px;overflow:hidden}.card img{display:block;width:100%;height:210px;object-fit:contain;background:#050b18}.card div{padding:16px}.card a{font-weight:700}.article-body{max-width:78ch;margin:28px auto}.article-body p{white-space:pre-wrap;overflow-wrap:anywhere}.cover{display:block;width:min(100%,850px);max-height:650px;object-fit:contain;margin:24px auto;border-radius:12px}footer{margin-top:48px;border-top:1px solid #25334b;padding-top:18px;color:#a8b8d0}`;
   const articleLinkStyle = `.card{display:flex;flex-direction:column}.card div{display:flex;flex-direction:column;flex:1;gap:14px}.card .article-title{font-weight:700;line-height:1.4}.card .read-full-article{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:11px 15px;border:1px solid #38bdf8;border-radius:10px;color:#e0f2fe;background:#10283d;text-decoration:none;line-height:1.35;transition:background .2s,color .2s}.card .read-full-article:hover,.card .read-full-article:focus-visible{color:#020617;background:#7dd3fc;outline:2px solid #7dd3fc;outline-offset:3px}.category-description{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 32px;padding:22px 24px;border:1px solid #334155;border-radius:16px;background:linear-gradient(145deg,#111d2d,#090f19);color:#d8e2f1;direction:rtl}.category-description p{margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.8;text-align:start}.category-description p[lang=en]{border-inline-end:1px solid #334155;padding-inline-end:20px}@media(max-width:740px){.category-description{grid-template-columns:1fr;gap:16px;padding:18px}.category-description p[lang=en]{border-inline-end:0;padding-inline-end:0;border-top:1px solid #334155;padding-top:16px}}`;
   const categoryNavigationStyle = `.article-section-navigation{display:flex;flex-direction:column;gap:15px;margin:0 0 34px;padding:16px 0 20px;border-bottom:1px solid #334155}.article-index-link{align-self:flex-start;color:#7dd3fc;font-size:15px;font-weight:750;text-decoration:none}.article-section-links{display:flex;flex-wrap:wrap;gap:9px}.article-section-links a{padding:9px 13px;border:1px solid #34465c;border-radius:10px;color:#d8e2f1;background:#0b1528;text-decoration:none;font-size:14px;font-weight:650;line-height:1.4;transition:background .2s,color .2s,border-color .2s}.article-section-links a.is-current{color:#fff;background:#12334b;border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf833}.article-section-links a:hover,.article-section-links a:focus-visible,.article-index-link:hover,.article-index-link:focus-visible{color:#7dd3fc;border-color:#7dd3fc;outline:2px solid #7dd3fc;outline-offset:2px}@media(max-width:600px){.article-section-navigation{margin-bottom:24px}.article-section-links{gap:7px}.article-section-links a{font-size:13px;padding:8px 10px}}@media(prefers-reduced-motion:reduce){.article-section-links a{transition:none}}`;
+  const epicProjectLinkStyle = `.category-project-link{margin:20px 0 26px}.epic-project-button{display:flex;align-items:center;justify-content:space-between;gap:22px;width:min(100%,600px);min-height:82px;padding:18px 24px;border:1px solid transparent;border-radius:18px;background:linear-gradient(120deg,#1b1424,#101f3a 64%,#102b42) padding-box,linear-gradient(110deg,#ed5252,#d4af37 48%,#38bdf8) border-box;box-shadow:0 16px 34px #0005,0 0 28px #38bdf81a;color:#f8fafc;text-decoration:none;transition:transform .25s,box-shadow .25s}.epic-project-button:hover,.epic-project-button:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px #0008,0 0 30px #38bdf838;outline:2px solid #7dd3fc;outline-offset:3px}.epic-project-button strong{display:block;font-size:clamp(17px,2.2vw,22px);line-height:1.35;color:#fff}.epic-project-button small{display:block;margin-top:5px;color:#d7c998;font-size:14px;line-height:1.4}.epic-project-arrow{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid #74d4fd;border-radius:50%;color:#7dd3fc;background:#0b1528;font-size:24px;transition:transform .25s}.epic-project-button:hover .epic-project-arrow{transform:translateX(3px)}@media(max-width:600px){.epic-project-button{padding:15px 16px;gap:12px;min-height:76px}.epic-project-arrow{flex-basis:35px;height:35px;font-size:20px}}@media(prefers-reduced-motion:reduce){.epic-project-button,.epic-project-arrow{transition:none}}`;
   const htmlDocument = ({ title, description, canonical, language = "en", keywords = [], structuredData, body }) => `<!doctype html>
-<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">${keywords.length ? `<meta name="keywords" content="${escapeHtml(keywords.join(", "))}">` : ""}<link rel="canonical" href="${escapeHtml(canonical)}"><style>${libraryStyle}${articleLinkStyle}${categoryNavigationStyle}</style>${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}<footer>© Mai Abu Al Saud · <a href="${officialBase}">Professional Portfolio</a></footer></main></body></html>`;
+<html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}">${keywords.length ? `<meta name="keywords" content="${escapeHtml(keywords.join(", "))}">` : ""}<link rel="canonical" href="${escapeHtml(canonical)}"><style>${libraryStyle}${articleLinkStyle}${categoryNavigationStyle}${epicProjectLinkStyle}</style>${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>` : ""}</head><body><main>${body}<footer>© Mai Abu Al Saud · <a href="${officialBase}">Professional Portfolio</a></footer></main></body></html>`;
   const loadCatalog = async (repository, folder) => {
     const path = `articles/${folder}/catalog.json`;
     const file = await readFile(repository, path);
     return { path, file, entries: file ? JSON.parse(base64ToText(file.content)) : {} };
   };
   const renderCategory = (repository, folder, files, catalog) => {
-    const category = categoryNames[folder];
+    const category = categoryName(folder, isChannelRepository(repository));
     const description = categoryDescriptions[folder];
     const introduction = description ? `<section class="category-description" aria-label="About this category"><p lang="ar" dir="rtl">${escapeHtml(description.ar)}</p><p lang="en" dir="ltr">${escapeHtml(description.en)}</p></section>` : "";
+    const projectPages = {
+      epic: { path: "epic.html", title: "View the EPIC Project at JHAH", description: "Workflow Architecture Design" },
+      ai: { path: "artificial-intelligence-projects.html", title: "Explore Artificial Intelligence Projects", description: "AI Research, Development & Innovation" },
+    };
+    const project = projectPages[folder];
+    const projectLink = project ? `<div class="category-project-link"><a class="epic-project-button" href="${isChannelRepository(repository) ? `${officialBase}html/${project.path}` : project.path}"><span><strong>${escapeHtml(project.title)}</strong><small>${escapeHtml(project.description)}</small></span><span class="epic-project-arrow" aria-hidden="true">→</span></a></div>` : "";
     const cards = [...files].map((filename, index) => {
-      const imagePath = filename.includes("/") ? `../${encodePath(filename)}` : encodePath(filename);
+      const imagePath = `../articles/${encodePath(filename.includes("/") ? filename : `${folder}/${filename}`)}`;
       const article = catalog[filename];
       const title = article?.title || `${category} visual ${index + 1}`;
-      const articleUrl = article ? escapeHtml(encodePath(articlePageName(filename, article))) : "";
+      const articleUrl = article ? `../articles/${folder}/${escapeHtml(encodePath(articlePageName(filename, article)))}` : "";
       const readLabel = article?.language === "ar" ? "اقرأ المقال كاملًا" : "Read Full Article";
       const readLink = article ? `<a class="read-full-article" href="${articleUrl}" aria-label="${escapeHtml(`${readLabel}: ${title}`)}"><span>${readLabel}</span><span aria-hidden="true">→</span></a>` : "";
       return `<li class="card"><a href="${articleUrl || escapeHtml(imagePath)}"><img src="${escapeHtml(imagePath)}" alt="${escapeHtml(title)}" loading="lazy"></a>${article ? `<div><span class="article-title" dir="auto">${escapeHtml(title)}</span>${readLink}</div>` : ""}</li>`;
     }).join("\n");
-    return htmlDocument({ title: `${category} | Mai Abu Al Saud`, description: description?.en || `Professional articles and visual insights on ${category} by Mai Abu Al Saud.`, canonical: `${officialBase}articles/${folder}/`, body: `${categoryNavigation(repository, folder)}<h1>${escapeHtml(category)}</h1><p class="byline">Mai Abu Al Saud · ${files.size} publications and visuals</p>${introduction}<ul class="cards">${cards}</ul>` });
+    const adminScript = isChannelRepository(repository) ? "../articles-admin.js" : "../js/articles-admin.js";
+    return htmlDocument({ title: `${category} | Mai Abu Al Saud`, description: description?.en || `Professional articles and visual insights on ${category} by Mai Abu Al Saud.`, canonical: `${officialBase}${categoryPagePath(folder)}`, body: `${categoryNavigation(repository, folder)}<h1>${escapeHtml(category)}</h1>${projectLink}<p class="byline">Mai Abu Al Saud · ${files.size} publications and visuals</p>${introduction}<ul class="cards" data-publication-gallery="${folder}">${cards}</ul><script src="${adminScript}?v=20261221-category-admin"></script>` });
   };
   const renderArticle = (repository, folder, filename, article) => {
     const path = `articles/${folder}/${encodePath(articlePageName(filename, article))}`;
@@ -298,70 +339,108 @@
     const metadata = { "@context": "https://schema.org", "@type": "Article", headline: article.title, description, image: [image], datePublished: article.datePublished, dateModified: article.dateModified, author: { "@type": "Person", name: "Mai Abu Al Saud", url: officialBase }, articleSection: categoryNames[folder], mainEntityOfPage: canonical, inLanguage: article.language, ...(keywords.length ? { keywords } : {}), ...(article.specialty ? { about: { "@type": "Thing", name: article.specialty } } : {}), ...(original ? { isBasedOn: article.linkedinUrl } : {}) };
     return htmlDocument({ title: `${article.title} | Mai Abu Al Saud`, description, canonical, language: article.language, keywords, structuredData: metadata, body: `${categoryNavigation(repository, folder, true)}<article lang="${article.language}" dir="${article.language === "ar" ? "rtl" : "ltr"}"><h1>${escapeHtml(article.title)}</h1><p class="byline">Mai Abu Al Saud · <time datetime="${escapeHtml(article.datePublished)}">${escapeHtml(article.datePublished.slice(0, 10))}</time>${article.specialty ? ` · ${escapeHtml(article.specialty)}` : ""}</p><img class="cover" src="${escapeHtml(encodePath(filename))}" alt="${escapeHtml(article.title)}"><div class="article-body">${bodyHtml}</div>${attachments ? `<h2>${article.language === "ar" ? "المرفقات" : "Attachments"}</h2><ul>${attachments}</ul>` : ""}${original}</article>` });
   };
-  const libraryIndexBlock = (prefix) => {
+  const libraryIndexBlock = (prefix, showAuthorName = true, isDigitalChannel = false) => {
     const icons = { leadership: "fa-chess-king", "digital-transformation": "fa-code", ai: "fa-brain", epic: "fa-network-wired", "nuclear-medicine": "fa-atom" };
     const colors = { leadership: "#d4af37", "digital-transformation": "#22d3ee", ai: "#a78bfa", epic: "#60a5fa", "nuclear-medicine": "#34d399" };
-    const links = Object.entries(categoryNames).map(([folder, name]) => `<a class="publication-category-link" href="${prefix}articles/${folder}/index.html" style="--category-accent:${colors[folder]}"><span class="publication-category-icon" aria-hidden="true"><i class="fa-solid ${icons[folder]}"></i></span><span class="publication-category-name">${escapeHtml(name)}</span><span class="publication-category-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>`).join("\n");
+    const order = isDigitalChannel ? ["leadership", "ai", "digital-transformation", "epic", "nuclear-medicine"] : Object.keys(categoryNames);
+    const links = order.map((folder) => `<a class="publication-category-link" data-category="${folder}" href="${prefix}${categoryPagePath(folder)}" style="--category-accent:${colors[folder]}"><span class="publication-category-icon" aria-hidden="true"><i class="fa-solid ${icons[folder]}"></i></span><span class="publication-category-name">${escapeHtml(categoryName(folder, isDigitalChannel))}</span><span class="publication-category-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>`).join("\n");
     return `<!-- ARTICLE LIBRARY START -->
 <style>
 .knowledge-platform-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(1280px,100%);margin:0 auto 46px;padding:0 12px;gap:18px 22px;direction:rtl;align-items:stretch}
 .knowledge-platform-copy{display:flex;flex-direction:column;gap:18px;min-width:0;padding:clamp(20px,2.6vw,32px);border:1px solid #25354a;border-radius:20px;background:linear-gradient(145deg,#111d2d,#090f19);color:#d8e2f1;text-align:start;font-size:clamp(16px,1.55vw,18px);line-height:1.85}
 .knowledge-platform-copy p{margin:0}.knowledge-platform-copy .author-signature{margin:auto 0 0;padding-top:20px;border-top:1px solid #334155;color:#d5e0ee;font-size:clamp(16px,1.75vw,19px);font-weight:600;line-height:1.75;min-block-size:190px}.author-signature strong{display:block;margin-bottom:10px;color:#e2c66c;font-size:clamp(20px,1.8vw,25px);line-height:1.4}.knowledge-platform-copy[lang="en"] .author-signature strong{white-space:nowrap}.publication-admin-mode .knowledge-platform-intro{display:none}
-@supports(grid-template-rows:subgrid){.knowledge-platform-copy{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:18px}.knowledge-platform-copy .author-signature{margin:0;min-block-size:0}}
-@media(max-width:1050px){.knowledge-platform-intro{grid-template-columns:1fr;padding:0 12px;gap:14px;margin-bottom:30px}.knowledge-platform-copy{display:flex;grid-row:auto;gap:18px}.knowledge-platform-copy .author-signature{margin:7px 0 0;min-block-size:0}.knowledge-platform-copy[lang="en"] .author-signature strong{white-space:normal}}
+.knowledge-legacy{margin:0;padding:14px 18px;border-inline-start:2px solid #d4af37;border-radius:9px;background:#d4af3709;color:#e8d7aa;font-weight:500}.knowledge-legacy p+p{margin-top:12px}.knowledge-platform-copy[lang="en"] .knowledge-legacy{font-style:italic}
+.channel-portfolio-link{display:grid;justify-items:center;gap:8px;width:min(860px,100%);margin:0 auto 38px;padding:20px 18px;text-align:center;color:#c8d5e5}.channel-portfolio-link p{margin:0;line-height:1.75;font-size:16px}.channel-portfolio-link a{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;padding:11px 20px;border:1px solid #d4af37;border-radius:999px;color:#e2c66c;background:#d4af370a;text-decoration:none;font-size:15px;font-weight:700;transition:background .2s,color .2s,transform .2s}.channel-portfolio-link a:hover,.channel-portfolio-link a:focus-visible{background:#d4af37;color:#101318;transform:translateY(-2px);outline:2px solid #e2c66c;outline-offset:3px}.publication-admin-mode .channel-portfolio-link{display:none}
+.publication-intro.channel-site-heading{padding:52px 14px 36px!important;text-align:center}.publication-intro.channel-site-heading h1{max-width:1120px;margin:0 auto;white-space:normal;letter-spacing:0;text-transform:none;font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-size:clamp(25px,3.3vw,44px);line-height:1.6;font-weight:700;color:#f8fafc}.channel-site-heading .channel-heading-en{max-width:980px;margin:12px auto 0;color:#e2c66c;font-size:clamp(19px,2.3vw,30px);line-height:1.4;font-weight:750}.channel-site-heading .channel-topic-list{max-width:1050px;margin:20px auto 0;color:#d0dceb;font-size:clamp(15px,1.55vw,19px);line-height:1.9;font-weight:600}.channel-site-heading .channel-topic-list[lang=en]{margin-top:5px;color:#aebed2;font-size:clamp(14px,1.4vw,17px)}.channel-site-heading .channel-topic-list[lang=ar],.knowledge-platform-intro.has-legacy .knowledge-platform-copy[lang=ar],.channel-portfolio-link [lang=ar]{font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}.knowledge-platform-intro.has-legacy .knowledge-platform-copy[lang=ar] .author-signature strong{font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-weight:700}@media(max-width:600px){.publication-intro.channel-site-heading{padding:30px 6px 26px!important}.channel-site-heading .channel-topic-list{line-height:1.8}}
+.channel-site-heading .channel-heading-label{display:block;color:#d8e2f1;font-size:clamp(19px,2.2vw,29px);font-weight:550;margin-bottom:9px}.channel-site-heading .channel-heading-name{display:block;color:#e2c66c;font-size:clamp(26px,3.7vw,48px);font-weight:700;line-height:1.55}.channel-site-heading .channel-heading-en .channel-heading-label{font-size:clamp(16px,1.7vw,22px);margin-bottom:5px}.channel-site-heading .channel-heading-en .channel-heading-name{font-size:clamp(20px,2.3vw,30px);line-height:1.4;font-weight:800}
+@supports(grid-template-rows:subgrid){.knowledge-platform-copy{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:18px}.knowledge-platform-intro.has-legacy .knowledge-platform-copy{grid-row:span 5}.knowledge-platform-copy .author-signature{margin:0;min-block-size:0}}
+@media(max-width:1050px){.knowledge-platform-intro{grid-template-columns:1fr;padding:0 12px;gap:14px;margin-bottom:30px}.knowledge-platform-copy,.knowledge-platform-intro.has-legacy .knowledge-platform-copy{display:flex;grid-row:auto;gap:18px}.knowledge-platform-copy .author-signature{margin:7px 0 0;min-block-size:0}.knowledge-platform-copy[lang="en"] .author-signature strong{white-space:normal}}
 .publication-library{display:grid;gap:14px;width:min(860px,100%);margin:0 auto 70px;padding:0 20px}
+.publication-library.channel-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:min(1100px,100%);column-gap:16px}.channel-category-grid .publication-category-link[data-category="digital-transformation"]{grid-column:1/-1}@media(max-width:760px){.publication-library.channel-category-grid{grid-template-columns:1fr}.channel-category-grid .publication-category-link[data-category="digital-transformation"]{grid-column:auto}}
 .publication-category-link{display:flex;align-items:center;gap:19px;min-height:96px;padding:18px 24px;color:#f8fafc;text-decoration:none;border:1px solid #25354a;border-left:3px solid var(--category-accent);border-radius:18px;background:linear-gradient(115deg,rgba(19,34,51,.92),rgba(6,13,25,.96));box-shadow:0 10px 28px #0003;transition:transform .2s,border-color .2s,background .2s}
 .publication-category-link:hover,.publication-category-link:focus-visible{transform:translateY(-3px);border-color:var(--category-accent);background:linear-gradient(115deg,#1b3047,#0a1525);outline:2px solid var(--category-accent);outline-offset:2px}
 .publication-category-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border:1px solid var(--category-accent);border-radius:15px;color:var(--category-accent);background:#080f1d;font-size:22px}
 .publication-category-name{flex:1;font-size:clamp(17px,2.3vw,22px);font-weight:800;line-height:1.25;letter-spacing:.15px}
 .publication-category-arrow{color:var(--category-accent);font-size:19px;flex:0 0 24px;text-align:center}
 body:not(.publication-admin-mode) .category-section,body:not(.publication-admin-mode) .floating-category-nav,body:not(.publication-admin-mode) .gallery-heading,body:not(.publication-admin-mode) .channel-hero,body:not(.publication-admin-mode) .publication-intro p{display:none!important}
+body.publication-admin-mode:has(.publication-library) .category-section,body.publication-admin-mode:has(.publication-library) .floating-category-nav,body.publication-admin-mode:has(.publication-library) .gallery-heading,body.publication-admin-mode:has(.publication-library) .channel-hero{display:none!important}
 body:not(.publication-admin-mode) .publication-intro{padding:70px 20px 40px}
 @media(max-width:600px){.publication-library{padding:0 12px;gap:12px}.publication-category-link{padding:14px;gap:12px;min-height:80px;border-radius:14px}.publication-category-icon{flex-basis:42px;height:42px;font-size:18px}.publication-category-arrow{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.publication-category-link{transition:none}}
 </style>
 <script>if(new URLSearchParams(location.search).get('admin')==='1'){document.body.classList.add('publication-admin-mode');}</script>
-<section class="knowledge-platform-intro" aria-label="About the knowledge platform">
+<section class="knowledge-platform-intro${isDigitalChannel ? " has-legacy" : ""}" aria-label="About the knowledge platform">
   <div class="knowledge-platform-copy" lang="ar" dir="rtl">
-    <p>تمثل هذه المنصة المعرفية امتدادًا لمسيرتي العلمية والمهنية والهندسية، وتضم مجموعة من مقالاتي العلمية والهندسية والبحثية والاستشارية المنشورة على صفحتي المهنية في LinkedIn.</p>
-    <p>وتهدف إلى إثراء المحتوى العلمي والمهني، ومشاركة المعرفة والخبرات والأفكار والرؤى المستقبلية، والمساهمة في التطوير والابتكار، وبناء جسور معرفية بين الطب والهندسة والذكاء الاصطناعي والتقنية والقيادة، بما يتوافق مع مستهدفات رؤية المملكة العربية السعودية 2030 وتطلعاتها نحو التحول الرقمي والريادة العالمية في الذكاء الاصطناعي والتقنيات المتقدمة.</p>
-    <div class="author-signature"><strong>م. مي عبدالله حسن أبو السعود</strong>قائدة في الذكاء الاصطناعي والتحول الرقمي<br>مهندسة برمجيات | باحثة في الذكاء الاصطناعي<br>أخصائية عليا وقائدة سابقة في الطب النووي<br>مصممة نظام Epic للطب النووي في JHAH</div>
+    <p>${isDigitalChannel ? escapeHtml(digitalChannelIntro.ar) : "تمثل هذه المنصة المعرفية امتدادًا لمسيرتي العلمية والمهنية والهندسية، وتضم مجموعة من مقالاتي العلمية والهندسية والبحثية والاستشارية المنشورة على صفحتي المهنية في LinkedIn. " + (showAuthorName ? "وتشكّل بوابة معرفية توثّق جانبًا من أعمالي وخبراتي وإنجازاتي، وتبرز التكامل بين المعرفة الطبية والخبرة الهندسية والتطبيق العملي." : "وتعكس هذه المقالات التكامل بين خبرتي المهنية ودراستي الأكاديمية في مرحلة الماجستير، وتوظيف المعرفة الطبية والهندسية في بناء رؤى وحلول تقنية مبتكرة.")}</p>
+    ${isDigitalChannel ? `<p>${escapeHtml(digitalChannelIntro.archiveAr)}</p>` : ""}
+    <p>${isDigitalChannel ? "تهدف هذه المنصة" : "وتهدف"} إلى إثراء المحتوى العلمي والمهني، ومشاركة المعرفة والخبرات والأفكار والرؤى المستقبلية، والمساهمة في التطوير والابتكار، وبناء جسور معرفية بين الطب والهندسة والذكاء الاصطناعي والتقنية والقيادة، بما يتوافق مع مستهدفات رؤية المملكة العربية السعودية 2030 وتطلعاتها نحو التحول الرقمي والريادة العالمية في الذكاء الاصطناعي والتقنيات المتقدمة.</p>
+    ${isDigitalChannel ? `<blockquote class="knowledge-legacy"><p>${escapeHtml(digitalChannelLegacy.ar[0])}</p><p><strong>${escapeHtml(digitalChannelLegacy.ar[1])}</strong></p></blockquote>` : ""}
+    <div class="author-signature">${showAuthorName ? "<strong>م. مي عبدالله حسن أبو السعود</strong>" : ""}قائدة في الذكاء الاصطناعي والتحول الرقمي<br>مهندسة برمجيات | باحثة في الذكاء الاصطناعي<br>أخصائية عليا وقائدة سابقة في الطب النووي<br>مصممة نظام Epic للطب النووي في JHAH</div>
   </div>
   <div class="knowledge-platform-copy" lang="en" dir="ltr">
-    <p>This knowledge platform represents an extension of my academic, professional, and engineering journey, bringing together my scientific, engineering, research, and advisory articles published on my professional LinkedIn profile.</p>
-    <p>It aims to enrich scientific and professional content, share knowledge, expertise, ideas, and forward-looking perspectives, contribute to development and innovation, and build bridges between medicine, engineering, artificial intelligence, technology, and leadership, in alignment with the objectives of Saudi Vision 2030 and its aspirations for digital transformation and global leadership in artificial intelligence and advanced technologies.</p>
-    <div class="author-signature"><strong>Eng. Mai Abdullah Hassan Abu Al Saud</strong>AI &amp; Digital Transformation Leader<br>Software Engineer | AI Researcher<br>Former Senior Nuclear Medicine Lead &amp; NM Epic Builder at JHAH</div>
+    <p>${isDigitalChannel ? escapeHtml(digitalChannelIntro.en) : "This knowledge platform represents an extension of my academic, professional, and engineering journey, bringing together my scientific, engineering, research, and advisory articles published on my professional LinkedIn profile. " + (showAuthorName ? "It serves as a knowledge gateway documenting my work, expertise, and achievements, highlighting the integration of medical knowledge, engineering expertise, and practical application." : "These articles reflect the integration of my professional experience and master's-level academic studies, applying medical and engineering knowledge to develop innovative technical perspectives and solutions.")}</p>
+    ${isDigitalChannel ? `<p>${escapeHtml(digitalChannelIntro.archiveEn)}</p>` : ""}
+    <p>${isDigitalChannel ? "This platform" : "It"} aims to enrich scientific and professional content, share knowledge, expertise, ideas, and forward-looking perspectives, contribute to development and innovation, and build bridges between medicine, engineering, artificial intelligence, technology, and leadership, in alignment with the objectives of Saudi Vision 2030 and its aspirations for digital transformation and global leadership in artificial intelligence and advanced technologies.</p>
+    ${isDigitalChannel ? `<blockquote class="knowledge-legacy"><p>${escapeHtml(digitalChannelLegacy.en[0])}</p><p><strong>${escapeHtml(digitalChannelLegacy.en[1])}</strong></p></blockquote>` : ""}
+    <div class="author-signature">${showAuthorName ? "<strong>Eng. Mai Abdullah Hassan Abu Al Saud</strong>" : ""}AI &amp; Digital Transformation Leader<br>Software Engineer | AI Researcher<br>Former Senior Nuclear Medicine Lead &amp; NM Epic Builder at JHAH</div>
   </div>
 </section>
-<nav class="publication-library" aria-label="Publication categories">${links}</nav>
+${isDigitalChannel ? `<aside class="channel-portfolio-link" aria-label="Personal website"><p lang="ar" dir="rtl">لمعرفة المزيد عن أبحاثي وخبراتي ومشاريعي، تفضلوا بزيارة موقعي الشخصي.</p><p lang="en" dir="ltr">To learn more about my research, expertise, and projects, please visit my personal website.</p><a href="${officialBase}"><span lang="ar" dir="rtl">زيارة موقعي الشخصي</span><span aria-hidden="true">|</span><span>Visit My Personal Website</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></aside>` : ""}
+<nav class="publication-library${isDigitalChannel ? " channel-category-grid" : ""}" aria-label="Publication categories">${links}</nav>
 <!-- ARTICLE LIBRARY END -->`;
+  };
+  const applyDigitalChannelIdentity = (source) => {
+    if (!source.includes('id="digital-channel-arabic-fonts"')) source = source.replace(/<\/head>/i, '<link id="digital-channel-arabic-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" />\n</head>');
+    source = source.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtml(digitalChannelTitle)}</title>`);
+    const description = `<meta name="description" content="${escapeHtml(digitalChannelDescription)}" />`;
+    const descriptionPattern = /<meta\b[^>]*\bname=["']description["'][^>]*>/i;
+    source = descriptionPattern.test(source) ? source.replace(descriptionPattern, description) : source.replace(/<\/head>/i, `${description}\n</head>`);
+    const canonical = `<link rel="canonical" href="${digitalChannelBase}" />`;
+    const canonicalPattern = /<link\b[^>]*\brel=["']canonical["'][^>]*>/i;
+    source = canonicalPattern.test(source) ? source.replace(canonicalPattern, canonical) : source.replace(/<\/head>/i, `${canonical}\n</head>`);
+    const webSite = `<script id="digital-channel-schema" type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Mai Abu Al Saud Professional Digital Channel", url: digitalChannelBase, description: digitalChannelDescription }).replace(/</g, "\\u003c")}</script>`;
+    const schemaPattern = /<script\b[^>]*id=["']digital-channel-schema["'][^>]*>[\s\S]*?<\/script>/i;
+    source = schemaPattern.test(source) ? source.replace(schemaPattern, () => webSite) : source.replace(/<\/head>/i, `${webSite}\n</head>`);
+    source = source.replace(/<header\b[^>]*\bid=["']site-header["'][^>]*>[\s\S]*?<\/header>/i, "");
+    const heading = `<section class="publication-intro channel-site-heading" id="publication-articles" aria-labelledby="publication-title"><h1 id="publication-title" lang="ar" dir="rtl"><span class="channel-heading-label">الموقع الرسمي للمقالات العلمية والمهنية</span><span class="channel-heading-name">م. مي عبدالله حسن أبو السعود</span></h1><div class="channel-heading-en" lang="en" dir="ltr"><span class="channel-heading-label">Official Website for Scientific &amp; Professional Articles</span><span class="channel-heading-name">Eng. Mai Abdullah Hassan Abu Al Saud</span></div><div class="channel-topic-list" lang="ar" dir="rtl">مقالات في الصحة · الطب النووي · الذكاء الاصطناعي · هندسة البرمجيات · الحوكمة · الإدارة التنفيذية</div><div class="channel-topic-list" lang="en" dir="ltr">Healthcare · Nuclear Medicine · Artificial Intelligence · Software Engineering · Governance · Executive Management</div></section>`;
+    return source.replace(/<section\b[^>]*\bid=["']publication-articles["'][^>]*>[\s\S]*?<\/section>/i, () => heading);
   };
   const updateLibraryIndex = async (repository) => {
     const path = pagePath(repository);
     const file = await readFile(repository, path);
     if (!file) throw new Error(`Missing ${path}`);
     let source = base64ToText(file.content);
-    const block = libraryIndexBlock(path.startsWith("html/") ? "../" : "./");
+    const isDigitalChannel = isChannelRepository(repository);
+    const block = libraryIndexBlock(path.startsWith("html/") ? "../" : "./", repository.name !== "Final-Assignment-Web-Technologies-", isDigitalChannel);
     if (source.includes("<!-- ARTICLE LIBRARY START -->")) source = source.replace(/<!-- ARTICLE LIBRARY START -->[\s\S]*?<!-- ARTICLE LIBRARY END -->/, () => block);
     else {
       const mainEnd = source.indexOf("</main>");
       if (mainEnd < 0) throw new Error("Cannot locate the publication page content");
       source = source.slice(0, mainEnd) + block + "\n" + source.slice(mainEnd);
     }
+    if (isDigitalChannel) source = applyDigitalChannelIdentity(source);
     await writeFile(repository, path, source, "Add publication category navigation", file);
   };
   const refreshCategory = async (repository, folder, source, catalog) => {
-    await writeFile(repository, `articles/${folder}/index.html`, renderCategory(repository, folder, galleryEntries(source, folder), catalog.entries), `Update ${folder} publication index`);
+    await writeFile(repository, categoryPagePath(folder), renderCategory(repository, folder, galleryEntries(source, folder), catalog.entries), `Update ${folder} publication index`);
+    const legacyPath = `articles/${folder}/index.html`;
+    const legacy = await readFile(repository, legacyPath);
+    if (legacy && base64ToText(legacy.content).includes('class="article-section-navigation"')) {
+      const target = `../../${categoryPagePath(folder)}`;
+      const redirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(categoryNames[folder])}</title><link rel="canonical" href="${officialBase}${categoryPagePath(folder)}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">Continue to ${escapeHtml(categoryNames[folder])}</a></body></html>`;
+      await writeFile(repository, legacyPath, redirect, `Redirect old ${folder} index`, legacy);
+    }
   };
   const refreshLibrary = async (repository, initialize = false) => {
-    if (!initialize && !(await readFile(repository, `articles/leadership/index.html`))) return;
+    const currentIndex = await readFile(repository, categoryPagePath("leadership"));
+    if (!initialize && !currentIndex && !(await readFile(repository, `articles/leadership/index.html`))) return;
     const script = await readFile(repository, repository.scriptPath);
     const urls = [`${officialBase}html/articles.html`];
     const lastModified = new Map();
     for (const folder of Object.keys(categoryNames)) {
       const catalog = await loadCatalog(repository, folder);
       await refreshCategory(repository, folder, base64ToText(script.content), catalog);
-      urls.push(`${officialBase}articles/${folder}/`);
+      urls.push(`${officialBase}${categoryPagePath(folder)}`);
       for (const [filename, metadata] of Object.entries(catalog.entries)) {
         const url = `${officialBase}articles/${folder}/${encodePath(articlePageName(filename, metadata))}`;
         urls.push(url);
@@ -384,7 +463,7 @@ body:not(.publication-admin-mode) .publication-intro{padding:70px 20px 40px}
         }
       }
     }
-    if (initialize) await updateLibraryIndex(repository);
+    if (initialize || !currentIndex) await updateLibraryIndex(repository);
   };
   libraryButton.addEventListener("click", async () => {
     libraryButton.disabled = true;
@@ -780,6 +859,30 @@ body:not(.publication-admin-mode) .publication-intro{padding:70px 20px 40px}
   };
 
   const showUploadTools = () => {
+    if (staticGallery) {
+      const folder = staticGallery.dataset.publicationGallery;
+      const tools = document.createElement("div");
+      tools.className = "category-admin-tools";
+      tools.innerHTML = `<input type="file" accept="image/*" hidden><button class="category-upload-button" type="button">رفع صورة لهذا القسم</button>`;
+      const input = tools.querySelector("input");
+      const button = tools.querySelector("button");
+      button.addEventListener("click", () => input.click());
+      input.addEventListener("change", () => { if (input.files[0]) uploadImage(folder, input.files[0], button); input.value = ""; });
+      panel.appendChild(tools);
+      staticGallery.querySelectorAll(".card").forEach((card) => {
+        const image = card.querySelector("img");
+        if (!image || card.querySelector(".article-edit-button")) return;
+        const filename = decodeURIComponent(new URL(image.src).pathname.split("/").pop());
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "category-upload-button article-edit-button";
+        edit.textContent = "إضافة / تعديل المقال";
+        edit.addEventListener("click", () => openArticleEditor(folder, filename, image.src));
+        card.appendChild(edit);
+      });
+      return;
+    }
+    if (document.querySelector(".publication-library")) return;
     document.querySelectorAll("[data-gallery]").forEach((gallery) => {
       const folder = gallery.dataset.gallery;
       const titleRow = gallery.closest(".category-section")?.querySelector(".category-title-row");
@@ -850,8 +953,12 @@ body:not(.publication-admin-mode) .publication-intro{padding:70px 20px 40px}
       });
       sessionStorage.setItem(tokenStorageKey, token);
       panel.querySelector(".admin-login-row").hidden = true;
-      setStatus(`تم تسجيل الدخول باسم ${user.login}. يمكنك الآن رفع الصور داخل الأقسام.`);
+      setStatus(`تم تسجيل الدخول باسم ${user.login}. يمكنك نشر مقال جديد أو فتح أحد الأقسام لإضافة نص إلى صورة موجودة.`);
       showUploadTools();
+      document.querySelectorAll(".publication-library .publication-category-link, .article-section-navigation a").forEach((link) => {
+        const url = new URL(link.href, location.href);
+        if (url.origin === location.origin) { url.searchParams.set("admin", "1"); link.href = url.href; }
+      });
       syncButton.hidden = false;
       libraryButton.hidden = false;
       writeButton.hidden = false;
