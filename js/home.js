@@ -180,3 +180,22 @@ if (registrationForm) {
     }
   });
 }
+// Switch the language of each bilingual section independently.
+document.querySelectorAll("[data-language-switch-section]").forEach((section) => {
+  const languageButtons = section.querySelectorAll("[data-content-language]");
+  const languageContents = section.querySelectorAll("[data-language-content]");
+
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const language = button.dataset.contentLanguage;
+
+      languageButtons.forEach((languageButton) => {
+        languageButton.setAttribute("aria-pressed", String(languageButton.dataset.contentLanguage === language));
+      });
+
+      languageContents.forEach((content) => {
+        content.hidden = content.lang !== language;
+      });
+    });
+  });
+});
