@@ -1883,3 +1883,200 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
 @media (max-width: 600px) {
   .bridge-story-copy > .bridge-intro-ar, .bridge-story-copy > .bridge-intro-en { font-size: 15px; }
 }
+/* Bilingual About section */
+.about-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.about-section-header .section-title {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 36px) !important;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.about-section [lang="ar"] {
+  font-family: Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.about-title-divider {
+  color: var(--border-color);
+}
+
+.about-language-switch {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.about-language-switch button {
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--body-text);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.about-language-switch button[aria-pressed="true"] {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.about-language-switch button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+.about-language-content[hidden] {
+  display: none !important;
+}
+
+.about-language-content[dir="rtl"] {
+  text-align: right;
+  line-height: 1.9;
+}
+
+@media (max-width: 600px) {
+  .about-section-header {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Bilingual portfolio introduction in the hero. */
+.home-hero .hero-introduction > span {
+  display: block;
+}
+
+.home-hero .hero-introduction .hero-intro-ar {
+  margin-top: 14px;
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+
+@media (max-width: 700px) {
+  .home-hero:has(.hero-introduction) {
+    min-height: 570px;
+    padding-top: 105px;
+    padding-bottom: 42px;
+  }
+
+  .home-hero .hero-introduction {
+    max-width: min(100%, 450px);
+    margin-top: 14px;
+  }
+}
+
+/* Keep the official website heading balanced on wide screens. */
+.home-hero h1 {
+  font-size: clamp(32px, 4.1vw, 54px);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.home-hero .hero-introduction {
+  max-width: 950px;
+  font-size: clamp(17px, 1.45vw, 20px);
+  opacity: 0.94;
+}
+
+.home-hero .hero-introduction .hero-intro-ar {
+  font-size: 0.97em;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .home-hero .hero-introduction {
+    font-size: 15px !important;
+  }
+}
+
+/* Personal identity in the Home hero. */
+.home-hero:has(.hero-name) {
+  min-height: 440px;
+  padding: 24px 12px 40px;
+  margin-bottom: 0;
+}
+
+.hero-name {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #e2c66c;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 0 22px rgba(212, 175, 55, 0.24);
+}
+
+.hero-name-ar {
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: clamp(25px, 3.8vw, 46px);
+  line-height: 1.5;
+}
+
+.hero-name-en {
+  font-size: clamp(20px, 2.75vw, 34px);
+  line-height: 1.3;
+}
+
+.home-hero:has(.hero-name) h1 {
+  margin: 24px 0 4px;
+  transform: none;
+}
+
+.home-hero:has(.hero-name) .subtitle,
+.home-hero:has(.hero-name) .hero-portfolio-button {
+  transform: none;
+}
+
+.home-hero:has(.hero-name) .hero-portfolio-button:hover,
+.home-hero:has(.hero-name) .hero-portfolio-button:focus-visible {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 700px) {
+  .home-hero:has(.hero-name) {
+    min-height: auto;
+    padding: 34px 10px 38px;
+    margin-bottom: 0;
+  }
+
+  .home-hero:has(.hero-name) h1 {
+    margin-top: 20px;
+  }
+}
+
+/* Independent language switch in the Home visual story. */
+[data-language-switch-section] [data-language-content][hidden] {
+  display: none !important;
+}
+
+.bridge-story-language {
+  align-self: flex-start;
+  margin: 0 0 16px;
+}
+
+.bridge-story-language button[lang="ar"] {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.bridge-story-copy > .bridge-intro-en {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
