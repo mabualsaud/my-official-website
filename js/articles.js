@@ -55,7 +55,6 @@ const publicationImages = {
     "back-end.jpg",
     "front-end.jpg",
     "full-stack.png",
-    "23-end-medical-ai-hallucinations.jpg",
     "22-ethics-vs-legality-data-security.jpg",
     "21-red-team-attack-simulation.jpg",
     "20-system-scalability.jpg",
