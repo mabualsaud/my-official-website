@@ -63,7 +63,17 @@ body.light .project-nav a:hover,body.light .project-nav a:focus-visible{color:#1
 .tech-tags span{padding:9px 13px;border:1px solid color-mix(in srgb,var(--project-accent) 30%,var(--line));border-radius:999px;color:#d5d8db;background:rgba(255,255,255,.025);font-size:.65rem;font-weight:800;text-transform:uppercase}
 .project-actions{display:flex;align-items:center;gap:12px}
 .launch-btn{display:inline-flex;align-items:center;gap:11px;padding:13px 19px;border:1px solid var(--project-accent);border-radius:999px;color:#fff;text-decoration:none;text-transform:uppercase;font-size:.7rem;font-weight:800;letter-spacing:.5px;transition:.25s}
-.launch-btn:hover{gap:17px;background:linear-gradient(110deg,var(--project-accent),var(--project-accent-2));color:#080808}
+.project-card .launch-btn{background:linear-gradient(110deg,var(--project-accent),var(--project-accent-2));color:#080808}
+
+.project-grid .project-actions .launch-btn {
+  background-color: color-mix(in srgb, var(--project-accent) 12%, transparent);
+}
+
+.project-grid .project-actions .launch-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 .card-epic{--project-accent:#e60026;--project-accent-2:#27a2ff}.card-epic .sap-name{color:#27a2ff}.card-epic .epic-name,.highlight-epic-red{color:#e60026}.highlight-epic{color:#27a2ff}
 .card-hotlab{--project-accent:#d9a13b;--project-accent-2:#74152c;border-color:rgba(116,21,44,.48)!important}
 .card-hotlab::before{background:linear-gradient(180deg,#d9a13b 0%,#74152c 76%,#4a0d1c 100%);box-shadow:0 0 18px rgba(116,21,44,.38)}
@@ -72,7 +82,7 @@ body.light .project-nav a:hover,body.light .project-nav a:focus-visible{color:#1
 .card-hotlab .highlight-hotlab-gold{color:#efc05f}
 .card-hotlab .tech-tags span{border-color:rgba(217,161,59,.3);color:#f4efe6}
 .card-hotlab .btn-hotlab{border-color:rgba(217,161,59,.72);color:#fffaf2}
-.card-hotlab .btn-hotlab:hover{background:linear-gradient(135deg,#4a0d1c,#74152c 58%,#d9a13b);border-color:#d9a13b;color:#fffaf2}
+.card-hotlab .btn-hotlab{background:linear-gradient(135deg,#4a0d1c,#74152c 58%,#d9a13b);border-color:#d9a13b;color:#fffaf2}
 .card-ecam{--project-accent:#f0b83f;--project-accent-2:#19d9e8}.card-ecam .title-text{background:linear-gradient(90deg,#fff 0%,#f8e5ae 42%,#f0b83f 64%,#19d9e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.highlight-ecam{color:#19d9e8}
 .card-ecam .ecam-multipurpose{
   background:none!important;
@@ -84,6 +94,60 @@ body.light .project-nav a:hover,body.light .project-nav a:focus-visible{color:#1
 }
 .card-spect{--project-accent:#20d5d0;--project-accent-2:#f0447c}.card-spect .title-text{background:linear-gradient(95deg,#f4f5f6 0%,#f4f5f6 20%,#ff6b9a 54%,#20d5d0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.highlight-spect{color:#20d5d0}
 .card-dxa{--project-accent:#7e22ce;--project-accent-2:#fff}.card-dxa .dxa-action,.card-dxa .dxa-name,.highlight-dxa{color:#a855f7}
+
+/* Radiology Assets Transition card. */
+#assets-project {
+  --project-accent: #35652a;
+  --project-accent-2: #13294b;
+}
+
+#assets-project .asset-transition-subtitle {
+  margin-bottom: 12px;
+  color: #c4dda9;
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+#assets-project .asset-title-category {
+  color: #88be60;
+}
+
+#assets-project .asset-title-name {
+  color: #526e9e;
+  text-shadow: 0 1px 8px rgba(91, 126, 184, .22);
+}
+
+body.light #assets-project .asset-title-category {
+  color: #35652a;
+}
+
+body.light #assets-project .asset-title-name {
+  color: #13294b;
+  text-shadow: none;
+}
+
+#assets-project .launch-btn {
+  border-color: #8ab778;
+}
+
+#assets-project .launch-btn {
+  color: #fff;
+}
+
+#assets-project .launch-btn:focus-visible {
+  outline: 2px solid #c4dda9;
+  outline-offset: 4px;
+}
+
+body.light #assets-project .title-text {
+  color: #13294b;
+}
+
+body.light #assets-project .asset-transition-subtitle {
+  color: #35652a;
+}
+
 body.light .project-card{background:rgba(255,255,255,.78)}body.light .project-card p{color:#4c555b}body.light .tech-tags span{color:#343a3e}
 .clinical-card{--accent:var(--gold);--accent-2:var(--accent);position:relative;min-height:0;padding:40px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));border-radius:24px;background:linear-gradient(145deg,rgba(16,20,28,.94),rgba(8,10,15,.98));overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.34);transition:.3s}
 .clinical-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 0 18px color-mix(in srgb,var(--accent) 38%,transparent)}
