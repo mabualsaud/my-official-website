@@ -227,14 +227,6 @@ Static inside the normal page flow so it never follows the user while scrolling.
   list-style:none;
 }
 
-@media (min-width: 1181px) and (max-height: 1020px) {
-  .module-nav {
-    top: clamp(72px, 12vh, 120px);
-    max-height: calc(100dvh - clamp(72px, 12vh, 120px) - 16px);
-    overflow-y: auto;
-  }
-}
-
 .module-nav li{
   position:relative;
   margin:0;
@@ -278,6 +270,22 @@ Static inside the normal page flow so it never follows the user while scrolling.
 
 .module-nav a i{
   font-size:1.1rem;
+}
+
+@media (min-width: 1181px) and (max-height: 1020px) {
+  .module-nav {
+    top: clamp(52px, 9vh, 92px);
+    padding-block: 10px;
+  }
+
+  .module-nav ul {
+    gap: clamp(4px, 0.8vh, 8px);
+  }
+
+  .module-nav a {
+    width: clamp(32px, 5.4vh, 48px);
+    height: clamp(32px, 5.4vh, 48px);
+  }
 }
 
 .module-nav a span{
