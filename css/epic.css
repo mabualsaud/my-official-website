@@ -2377,3 +2377,56 @@ body.light-theme .hero-return-btn {
     width: 100%;
   }
 }
+
+.hero {
+  min-height: auto;
+  padding-bottom: clamp(24px, 4vw, 52px);
+}
+
+.hero-controls-shell,
+.site-header {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+.bridge-section {
+  padding-bottom: clamp(20px, 3vw, 40px);
+}
+
+.workflow-section,
+.article-section {
+  padding-block: clamp(24px, 4vw, 56px);
+}
+
+.workflow-comparison {
+  margin: 0 0 clamp(24px, 4vw, 48px);
+}
+
+.workflow-figure-note {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+
+/* Clean case study layout: title, explanation, then one image. */
+.hero { min-height: 0; padding-bottom: 48px; }
+.hero-inner { padding-bottom: 24px !important; }
+.hero-title { margin-bottom: 0; }
+.hero-title-secondary { white-space: normal; margin-bottom: 12px; }
+.hero-title-journey { margin-bottom: 0; }
+.case-section { padding: clamp(24px, 4vw, 52px) 0; border-top: 1px solid var(--border); }
+.case-inner { width: min(calc(100% - 48px), 1100px); margin-inline: auto; }
+.case-section h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.2; font-weight: 800; text-align: left; }
+.case-sap h2 { color: var(--sap-blue-bright); }
+.case-epic h2 { color: var(--epic-red); }
+.case-description { max-width: 920px; margin: 0 0 16px; font-size: clamp(1.06rem, 1.5vw, 1.24rem); line-height: 1.75; color: var(--text); text-align: left; }
+.case-description:last-child { margin-bottom: 0; }
+.case-figure { width: 100%; margin: 0 auto; padding: 0; }
+.case-figure img { display: block; width: 100%; height: auto; object-fit: contain; cursor: zoom-in; border-radius: 12px; }
+.case-comparison .case-figure { max-width: 920px; margin-inline: 0 auto; }
+.bridge-section { padding: clamp(24px, 4vw, 52px) 0; border-top: 1px solid var(--border); }
+.bridge-section .case-section { padding: 0 0 20px; border: 0; }
+.bridge-section .case-inner { width: min(100%, 1100px); }
+.professional-bridge-card { margin-top: 0; }
+.article-section { padding: clamp(24px, 4vw, 52px) 0; border-top: 1px solid var(--border); }
+@media (max-width: 640px) { .case-inner { width: calc(100% - 32px); } .case-figure img { border-radius: 6px; } }
