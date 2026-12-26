@@ -60,7 +60,7 @@
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800;900&amp;display=swap" />
-    <link rel="stylesheet" href="../css/portfolio.css?v=20261223-mobile-layout" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=mobile-banner-speed" />
     <link rel="stylesheet" href="../css/site-footer.css" />
   </head>
 
@@ -113,7 +113,7 @@
       <ul class="side-navigation-list">
         <li><a href="#section-top" aria-label="Portfolio Header" data-title="Portfolio Header"><i class="fas fa-home" aria-hidden="true"></i></a></li>
         <li><a href="#section-research-publications" aria-label="Research and Publications" data-title="Research &amp; Publications"><i class="fa-solid fa-book-open" aria-hidden="true"></i></a></li>
-        <li><a href="#section-consultancy" aria-label="Advisory and Strategic Consultancy" data-title="Advisory &amp; Consultancy"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></a></li>
+        <li><a href="home.html#section-consultancy" aria-label="Advisory and Strategic Consultancy" data-title="Advisory &amp; Consultancy"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></a></li>
         <li><a href="#section-education" aria-label="Education and Global Accreditations" data-title="Education &amp; Global Accreditations"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a></li>
         <li><a href="#section-executive" aria-label="Executive Credentials and Leadership" data-title="Executive Credentials &amp; Leadership"><i class="fa-solid fa-medal" aria-hidden="true"></i></a></li>
         <li><a href="#section-mercor" aria-label="Global AI Vetting and Recognition" data-title="Global AI Vetting &amp; Recognition"><i class="fa-solid fa-brain" aria-hidden="true"></i></a></li>
@@ -194,6 +194,20 @@
            7.4 MEGA RESEARCH & PUBLICATIONS NAVIGATION
       ========================================================= -->
 
+      <section class="portfolio-content-section portfolio-section-panel" id="section-executive-vision" aria-labelledby="executive-vision-title">
+        <h2 class="executive-section-title" id="executive-vision-title">Executive Vision &amp; Strategic Impact</h2>
+        <p class="executive-vision-summary">Leading enterprise-wide digital transformation in alignment with <strong>Saudi Vision 2030</strong> by connecting artificial intelligence, software engineering, and technology investments with institutional priorities, economic objectives, and sustainable growth.</p>
+        <h3 class="sub-purple executive-vision-subtitle">Strategic Objectives</h3>
+        <ul class="executive-objectives" role="list">
+          <li>Reducing operational costs and maximizing return on technology investments.</li>
+          <li>Managing strategic and operational priorities.</li>
+          <li>Optimizing human, financial, and technological resources.</li>
+          <li>Strengthening institutional, technology, and AI governance.</li>
+          <li>Proactively managing and mitigating risks.</li>
+          <li>Adopting emerging technologies strategically.</li>
+        </ul>
+      </section>
+
       <section class="research-publications-panel" id="section-research-publications">
         <h2 class="sub-purple section-title portfolio-links-title">Research &amp; Publications</h2>
 
@@ -222,25 +236,82 @@
            7.4 ADVISORY & STRATEGIC CONSULTANCY
       ========================================================= -->
 
-      <section class="portfolio-content-section portfolio-section-panel consultancy-panel consultancy-entry" id="section-consultancy">
-        <i class="fa-solid fa-handshake consultancy-entry-icon" aria-hidden="true"></i>
-        <h2 class="consultancy-section-title">SME, Advisory &amp; Strategic Consultancy</h2>
-        <p class="consultancy-entry-ar" lang="ar" dir="rtl">الخبرات التخصصية والخدمات الاستشارية والاستراتيجية</p>
-        <p class="consultancy-entry-description">Professional and strategic consultancy services based on my multidisciplinary expertise, offering paid consultations to individuals, businesses, and organizations.</p>
-        <p class="consultancy-entry-description" lang="ar" dir="rtl">خدمات استشارية مهنية واستراتيجية تستند إلى خبراتي متعددة التخصصات، لتقديم استشارات مدفوعة للأفراد والشركات والمؤسسات.</p>
-        <a class="consultancy-entry-button" href="consultancy.html">
-          <span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Explore Consultancy Services</span>
-          <span lang="ar" dir="rtl">استكشف الخدمات الاستشارية</span>
-        </a>
-      </section>
-
       <!-- =========================================================
            7.5 EDUCATION & GLOBAL ACCREDITATIONS
       ========================================================= -->
 
+      <section class="portfolio-content-section education-panel affiliations-panel" id="section-experience" aria-labelledby="experience-title">
+        <div class="education-section-header">
+          <h2 id="experience-title">Professional Experience</h2>
+        </div>
+        <div class="affiliations-grid">
+          <article class="edu-badge-capsule">
+            <img class="affiliation-logo" src="../index.images/guidepoint.png" alt="Guidepoint" loading="lazy" />
+            <div class="edu-details-text">
+              <p>Expert Advisor &amp; Strategic Consultant</p>
+            </div>
+          </article>
+          <article class="edu-badge-capsule">
+            <img class="affiliation-logo" src="../index.images/outlier.jpg" alt="Outlier AI" loading="lazy" />
+            <div class="edu-details-text">
+              <p>Former Medical Expert AI Trainer</p>
+            </div>
+          </article>
+          <article class="edu-badge-capsule">
+            <img class="affiliation-logo" src="../index.images/jhah.jpg" alt="Johns Hopkins Aramco Healthcare" loading="lazy" />
+            <div class="edu-details-text">
+              <p>Former Senior Nuclear Medicine Lead</p>
+              <p>Nuclear Medicine Epic System Designer &amp; Builder</p>
+            </div>
+          </article>
+          <article class="edu-badge-capsule">
+            <img class="affiliation-logo" src="../index.images/aramco.jpg" alt="Saudi Aramco" loading="lazy" />
+            <div class="edu-details-text">
+              <p>Former Senior Nuclear Medicine Specialist</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- =========================================================
+           7.6 EXECUTIVE CREDENTIALS & LEADERSHIP
+      ========================================================= -->
+
+      <section class="portfolio-content-section" id="section-executive">
+        <div class="glass-panel project-card executive-panel">
+          <div class="card-icon-header executive-card-header">
+            <div class="executive-logo-group">
+              <div class="icon-wrapper mega-wide-card">
+                <img src="../index.images/blueprint-management.jpg" alt="Blueprint Management" />
+              </div>
+              <h2 class="executive-section-title">Executive Credentials &amp; Leadership</h2>
+            </div>
+
+            <a href="https://drive.google.com/file/d/1oAllZXAK5tnzQRlypOZN56lI8PYCSf6A/view?usp=sharing"
+              target="_blank" rel="noopener noreferrer" class="executive-report-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Validated in Manager blueprint report</a>
+          </div>
+
+          <h3 class="sub-pink executive-metrics-title">Managerial Skills Profiler Metrics</h3>
+
+          <!-- Leadership Metrics -->
+
+          <ul class="metrics-grid">
+            <li><span class="metric-percentile">P95</span><strong>Strategic Decision Making</strong></li>
+            <li><span class="metric-percentile">P95</span><strong>Planning &amp; Task Coordination</strong></li>
+            <li><span class="metric-percentile">P95</span><strong>Problem Solving &amp; Crisis Resilience</strong></li>
+            <li><span class="metric-percentile">P95</span><strong>Crisis &amp; Change Management</strong></li>
+            <li><span class="metric-percentile">P95</span><strong>People Leadership &amp; Communication</strong></li>
+            <li><span class="metric-result">Balanced Approach.</span><strong>Multi-Perspective Mindframes</strong></li>
+            <li><span class="metric-result">Elite Leadership Metric.</span><strong>Stakeholder Management</strong></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="portfolio-content-section education-panel" id="section-education">
         <div class="education-section-header">
-          <h2>Education &amp; Global Accreditations</h2>
+          <h2>Education &amp; Professional Certifications</h2>
 
           <a href="achievements.html" class="achievment-btn">View Certifications <i class="fa-solid fa-arrow-right"></i></a>
         </div>
@@ -254,7 +325,8 @@
                 <img src="../index.images/universitylogo.png" alt="City University of London" />
               </div>
               <div class="edu-details-text">
-                <strong>MSc Software Engineering (IP)</strong>
+                <strong>MSc Software Engineering</strong>
+                <span>In Progress</span>
                 <span>System Architecture &amp; AI Governance</span>
                 <a href="modules.html" class="launch-btn">View Modules Code Architecture <i class="fas fa-code"></i></a>
               </div>
@@ -265,7 +337,7 @@
                 <img src="../index.images/ksu.jpg" alt="King Saud University" />
               </div>
               <div class="edu-details-text">
-                <strong>BSc Radiology Science</strong>
+                <strong>BSc Radiological Sciences</strong>
                 <span>Nuclear Medicine</span>
               </div>
             </div>
@@ -284,15 +356,14 @@
             </div>
           </div>
 
-          <!-- Programming and Database Skills -->
-
+          <!-- Programming and Database Courses -->
           <div class="edu-badge-capsule">
             <div class="icon-wrapper">
-              <img src="../index.images/datacamp.png" alt="Programming Language" />
+              <img src="../index.images/datacamp.png" alt="DataCamp" />
             </div>
             <div class="edu-details-text">
-              <strong>Python, OOP, SQL, &amp; SQL Oracle</strong>
-              <span>Programming Foundations for System Architecture</span>
+              <strong>Programming Courses</strong>
+              <span>Python, OOP, SQL &amp; Oracle SQL</span>
             </div>
           </div>
 
@@ -303,20 +374,8 @@
               <img src="../index.images/kfupm.png" alt="KFUPM" />
             </div>
             <div class="edu-details-text">
-              <strong>PMP Framework Hybrid</strong>
-              <span>Agile Delivery &amp; Project Lifecycle Management</span>
-            </div>
-          </div>
-
-          <!-- PMP Exam Preparation -->
-
-          <div class="edu-badge-capsule">
-            <div class="icon-wrapper">
-              <img src="../index.images/pmp-tricks.jpg" alt="PMP Preperation Exam" />
-            </div>
-            <div class="edu-details-text">
-              <strong>PMP Intensive Course</strong>
-              <span>PMI Exam Preparation</span>
+              <strong>PMP Framework &amp; Training</strong>
+              <span>Agile &amp; Project Management</span>
             </div>
           </div>
 
@@ -324,62 +383,14 @@
 
           <div class="edu-badge-capsule">
             <div class="icon-wrapper mega-wide-card">
-              <img src="../index.images/aihq.jpg" alt="AIHQ CPHQ &amp; CPSO Framework" />
+              <img src="../index.images/aihq.jpg" alt="AIHQ CHQ &amp; CPSO Framework" />
             </div>
             <div class="edu-details-text">
-              <strong>CPHQ &amp; CPSO Certified</strong>
+              <strong>CHQ &amp; CPSO</strong>
               <span>Healthcare Quality &amp; Patient Safety</span>
             </div>
           </div>
 
-          <!-- Operational Safety Certification -->
-
-          <div class="edu-badge-capsule">
-            <div class="icon-wrapper">
-              <img src="../index.images/iosh.jpg" alt="TVTC &amp; IOSH Framework" />
-            </div>
-            <div class="edu-details-text">
-              <strong>IOSH Managing Safely</strong>
-              <span>Operational Healthcare Safety Framework</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <hr class="section-divider" />
-
-      <!-- =========================================================
-           7.6 EXECUTIVE CREDENTIALS & LEADERSHIP
-      ========================================================= -->
-
-      <section class="portfolio-content-section" id="section-executive">
-        <div class="glass-panel project-card executive-panel">
-          <h2 class="executive-section-title">Executive Credentials &amp; Leadership</h2>
-
-          <div class="card-icon-header executive-card-header">
-            <div class="executive-logo-group">
-              <div class="icon-wrapper mega-wide-card">
-                <img src="../index.images/blueprint-management.jpg" alt="Blueprint Management" />
-              </div>
-            </div>
-
-            <a href="https://drive.google.com/file/d/1oAllZXAK5tnzQRlypOZN56lI8PYCSf6A/view?usp=sharing"
-              target="_blank" rel="noopener noreferrer" class="executive-report-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Validated in Manager blueprint report</a>
-          </div>
-
-          <h3 class="sub-pink executive-metrics-title">Managerial Skills Profiler Metrics</h3>
-
-          <!-- Leadership Metrics -->
-
-          <ul class="metrics-grid">
-            <li><strong>Strategic Decision Making:</strong> P95 Score.</li>
-            <li><strong>Planning &amp; Task Coordination:</strong> P95 Score.</li>
-            <li><strong>Problem Solving &amp; Crisis Resilience:</strong> P95 Score.</li>
-            <li><strong>Crisis &amp; Change Management:</strong> P95 Score.</li>
-            <li><strong>People Leadership &amp; Communication:</strong> P95 Score.</li>
-            <li><strong>Multi-Perspective Mindframes:</strong> Balanced Approach.</li>
-            <li><strong>Stakeholder Management:</strong> Elite Leadership Metric.</li>
-          </ul>
         </div>
       </section>
 
@@ -429,55 +440,77 @@
       ========================================================= -->
 
       <section class="portfolio-content-section portfolio-section-panel" id="section-skills">
-        <h2 class="skills-section-title">Technical Skills &amp; Safety Experience</h2>
+        <h2 class="skills-section-title">Technical Expertise &amp; Professional Competencies</h2>
 
-        <!-- Clinical Systems -->
-
-        <div class="glass-panel project-card skills-card skills-card-first">
+        <div class="glass-panel project-card skills-card">
+          <h3 class="sub-purple skills-inline-heading">
+            <i class="fa-solid fa-code skills-category-icon" aria-hidden="true"></i>
+            Software Engineering &amp; Data
+          </h3>
           <div class="card-icon-header">
             <div class="logo-group-grid">
-              <i class="fa-solid fa-microscope skills-category-icon"></i>
+              <div class="icon-wrapper"><img src="../index.images/python.jpg" alt="Python" /></div>
+              <div class="icon-wrapper"><img src="../index.images/oop.png" alt="Object-Oriented Programming (OOP)" /></div>
+              <div class="icon-wrapper"><img src="../index.images/html.png" alt="HTML" /></div>
+              <div class="icon-wrapper"><img src="../index.images/css.jpg" alt="CSS" /></div>
+              <div class="icon-wrapper"><img src="../index.images/js.png" alt="JavaScript" /></div>
+              <div class="icon-wrapper"><img src="../index.images/ui-ux.jpg" alt="UI/UX" /></div>
+              <div class="icon-wrapper"><img src="../index.images/sql.jpg" alt="SQL" /></div>
+              <div class="icon-wrapper"><img src="../index.images/oracle.png" alt="Oracle" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel project-card skills-card">
+          <h3 class="sub-purple skills-inline-heading">
+            <i class="fa-solid fa-brain skills-category-icon" aria-hidden="true"></i>
+            Artificial Intelligence
+          </h3>
+          <div class="card-icon-header">
+            <div class="logo-group-grid">
+              <div class="icon-wrapper"><img src="../index.images/machine_learning.png" alt="Machine Learning" /></div>
+              <div class="icon-wrapper"><img src="../index.images/reinforcement_learning.png" alt="Reinforcement Learning" /></div>
+              <div class="icon-wrapper"><img src="../index.images/ann.png" alt="Artificial Neural Networks (ANN)" /></div>
+              <div class="icon-wrapper"><img src="../index.images/prompt_engineering.png" alt="Prompt Engineering" /></div>
+              <div class="icon-wrapper"><img src="../index.images/ai-governance.jpg" alt="AI Governance" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel project-card skills-card">
+          <h3 class="sub-purple skills-inline-heading">
+            <i class="fa-solid fa-microscope skills-category-icon" aria-hidden="true"></i>
+            Clinical Systems
+          </h3>
+          <div class="card-icon-header">
+            <div class="logo-group-grid">
+              <div class="icon-wrapper"><img src="../index.images/epic.jpg" alt="Epic" /></div>
               <div class="icon-wrapper"><img src="../index.images/his.png" alt="HIS" /></div>
               <div class="icon-wrapper"><img src="../index.images/ris.png" alt="RIS" /></div>
               <div class="icon-wrapper"><img src="../index.images/nmis.jpg" alt="NMIS" /></div>
-              <div class="icon-wrapper wide-pacs-card"><img src="../index.images/pacs.jpg" alt="PACS" /></div>
+              <div class="icon-wrapper"><img src="../index.images/pacs.jpg" alt="PACS" /></div>
               <div class="icon-wrapper"><img src="../index.images/hl7.png" alt="HL7" /></div>
               <div class="icon-wrapper"><img src="../index.images/dicom.jpg" alt="DICOM" /></div>
             </div>
           </div>
-
-          <h3 class="sub-purple">Clinical Systems</h3>
         </div>
-
-        <!-- Programming and Data Technologies -->
 
         <div class="glass-panel project-card skills-card">
+          <h3 class="sub-purple skills-inline-heading">
+            <i class="fa-solid fa-shield-halved skills-category-icon" aria-hidden="true"></i>
+            Safety &amp; Compliance
+          </h3>
+          <ul class="skills-competency-list" role="list">
+            <li>Healthcare Accreditation</li>
+            <li>Patient Safety</li>
+            <li>Regulatory Compliance</li>
+            <li>Emergency Management</li>
+          </ul>
           <div class="card-icon-header">
             <div class="logo-group-grid">
-              <i class="fa-solid fa-code skills-category-icon"></i>
-              <div class="icon-wrapper"><img src="../index.images/python.jpg" alt="Python" /></div>
-              <div class="icon-wrapper"><img src="../index.images/html.png" alt="HTML" /></div>
-              <div class="icon-wrapper"><img src="../index.images/css.jpg" alt="CSS" /></div>
-              <div class="icon-wrapper"><img src="../index.images/js.png" alt="JS" /></div>
-              <div class="icon-wrapper"><img src="../index.images/ui-ux.jpg" alt="UI/UX" /></div>
-              <div class="icon-wrapper"><img src="../index.images/sql.jpg" alt="SQL" /></div>
-              <div class="icon-wrapper mega-wide-card"><img src="../index.images/oracle.png" alt="Oracle" /></div>
-              <div class="icon-wrapper mega-wide-card"><img src="../index.images/ai-governance.jpg" alt="AI Governance" /></div>
-            </div>
-          </div>
-
-          <h3 class="sub-purple">Programming &amp; Data</h3>
-        </div>
-
-        <!-- Safety and Compliance -->
-
-        <div class="glass-panel project-card skills-card skills-card-spaced">
-          <div class="card-icon-header skills-card-header-compact">
-            <div class="logo-group-grid">
-              <i class="fa-solid fa-shield-halved skills-category-icon skills-category-icon-safety"></i>
-              <div class="icon-wrapper mega-wide-card"><img src="../index.images/cbahi.jpg" alt="CBAHI" /></div>
+              <div class="icon-wrapper"><img src="../index.images/cbahi.jpg" alt="CBAHI" /></div>
               <div class="icon-wrapper"><img src="../index.images/jci.jpg" alt="JCI" /></div>
-              <div class="icon-wrapper mega-wide-card"><img src="../index.images/sfda.png" alt="SFDA" /></div>
+              <div class="icon-wrapper"><img src="../index.images/sfda.png" alt="SFDA" /></div>
               <div class="icon-wrapper"><img src="../index.images/hazmat.png" alt="Hazmat Safety" /></div>
               <div class="icon-wrapper"><img src="../index.images/fire-safety.jpg" alt="Fire Safety" /></div>
               <div class="icon-wrapper"><img src="../index.images/mr-strong.jpg" alt="MR Strong" /></div>
@@ -485,8 +518,6 @@
               <div class="icon-wrapper"><img src="../index.images/code-black.jpg" alt="Code Black" /></div>
             </div>
           </div>
-
-          <h3 class="sub-purple">Safety &amp; Compliance</h3>
         </div>
       </section>
 
@@ -495,47 +526,81 @@
       ========================================================= -->
 
       <section class="portfolio-content-section portfolio-section-panel" id="section-projects">
-        <h2 class="delivery-section-title">Delivery Methodology &amp; Creative Architecture</h2>
+        <h2 class="delivery-section-title">Software Delivery &amp; Creative Engineering</h2>
 
         <div class="projects-grid delivery-projects-grid">
           <!-- Methodology and Delivery -->
 
           <div class="glass-panel project-card">
-            <div class="card-icon-header">
-              <div class="icon-wrapper"><img src="../index.images/pmp.jpg" alt="PMP" /></div>
-              <div class="icon-wrapper"><img src="../index.images/agile.png" alt="Agile" /></div>
-              <div class="icon-wrapper"><img src="../index.images/waterfall.jpg" alt="Waterfall" /></div>
-              <div class="icon-wrapper"><img src="../index.images/scrum.png" alt="Scrum" /></div>
-              <div class="icon-wrapper"><img src="../index.images/kanban.jpg" alt="Kanban" /></div>
-            </div>
-
             <h3 class="sub-purple delivery-card-title">Methodology &amp; Delivery</h3>
-
+            <a class="launch-btn" href="https://mabualsaud.github.io/Mai-Abu-Al-Saud-Professional-Digital-Channel-/articles/digital-transformation/mvp-delivering-business-value-ki24ch.html">
+              Read MVP &amp; Business Value <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
             <ul class="card-list">
-              <li><strong>Agile &amp; Hybrid:</strong> Welcome Change Software development.</li>
-              <li><strong>Scrum &amp; Kanban:</strong> Expert workflow &amp; fast release product.</li>
-              <li><strong>Iterative Development:</strong> Continuous improvement feedback.</li>
-              <li><strong>Incremental Delivery:</strong> Rapid MVP deployment.</li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Agile &amp; Hybrid:</strong> Adaptive software development.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/pmp.jpg" alt="PMP" /></div>
+                  <div class="icon-wrapper"><img src="../index.images/agile.png" alt="Agile" /></div>
+                  <div class="icon-wrapper"><img src="../index.images/waterfall.jpg" alt="Waterfall" /></div>
+                </div>
+              </li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Scrum &amp; Kanban:</strong> Workflow optimization &amp; efficient product delivery.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/scrum.png" alt="Scrum" /></div>
+                  <div class="icon-wrapper"><img src="../index.images/kanban.jpg" alt="Kanban" /></div>
+                </div>
+              </li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Iterative Development:</strong> Continuous feedback &amp; improvement.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/itrative_development.png" alt="Iterative Development" /></div>
+                </div>
+              </li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Incremental Delivery:</strong> Rapid MVP delivery &amp; business value.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/incremental_delevery.png" alt="Incremental Delivery" /></div>
+                </div>
+              </li>
             </ul>
           </div>
 
           <!-- Creative Art and Code -->
 
           <div class="glass-panel project-card">
-            <div class="card-icon-header">
-              <div class="icon-wrapper"><img src="../index.images/ui-ux.jpg" alt="UI/UX" /></div>
-              <div class="icon-wrapper"><img src="../index.images/html.png" alt="HTML" /></div>
-              <div class="icon-wrapper"><img src="../index.images/css.jpg" alt="CSS" /></div>
-              <div class="icon-wrapper"><img src="../index.images/js.png" alt="JavaScript" /></div>
-            </div>
-
             <h3 class="sub-purple delivery-card-title">Creative Art × Code</h3>
-
+            <a class="launch-btn" href="https://mabualsaud.github.io/Mai-Abu-Al-Saud-Professional-Digital-Channel-/articles/digital-transformation/from-fashion-makeup-to-18dkhl9.html">
+              Read Fashion, Makeup &amp; UI/UX Design <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
             <ul class="card-list">
-              <li><strong>UI/UX Design:</strong> Aesthetic &amp; Intuitive Interfaces.</li>
-              <li><strong>Visual Harmony:</strong> Color theory from Fashion &amp; Makeup artistry.</li>
-              <li><strong>Technical Stack:</strong> Expert HTML, CSS, and JS logic.</li>
-              <li><strong>Digital Storytelling:</strong> Bridging Art &amp; Complex Code.</li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>UI/UX Design:</strong> Aesthetic &amp; intuitive interfaces.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/ui-ux.jpg" alt="UI/UX" /></div>
+                </div>
+              </li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Visual Harmony:</strong> Color theory from fashion &amp; makeup artistry.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../articles/digital-transformation/02-ui-ux-fashion-makeup.jpg" alt="UI/UX, fashion and makeup article cover" /></div>
+                </div>
+              </li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Technical Stack:</strong> HTML, CSS &amp; JavaScript.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/html.png" alt="HTML" /></div>
+                  <div class="icon-wrapper"><img src="../index.images/css.jpg" alt="CSS" /></div>
+                  <div class="icon-wrapper"><img src="../index.images/js.png" alt="JavaScript" /></div>
+                </div>
+              </li>
+              <li class="delivery-illustrated-item">
+                <div class="delivery-item-copy"><strong>Digital Storytelling:</strong> Bridging art &amp; software engineering.</div>
+                <div class="delivery-item-images">
+                  <div class="icon-wrapper"><img src="../index.images/digital_story_telling.png" alt="Digital Storytelling" /></div>
+                </div>
+              </li>
             </ul>
           </div>
         </div>
