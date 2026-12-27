@@ -10,7 +10,8 @@ PROFESSIONAL PORTFOLIO WEBSITE | OFFICIAL PORTFOLIO | AI & SOFTWARE ENGINEERING 
   --body-bg: #02040a;
   --body-gradient: none;
   --body-text: #ffffff;
-  --panel-bg: rgba(255, 255, 255, 0.04);
+  --panel-bg: #0d1016;
+  --inner-card-bg: #202126;
   --accent-cyan: #22d3ee;
   --accent-gold: #f1d57b;
   --accent-purple: #a855f7;
@@ -40,6 +41,7 @@ body.light {
   --body-gradient: none;
   --body-text: #111827;
   --panel-bg: #ffffff;
+  --inner-card-bg: #ffffff;
   --border-color: rgba(0, 85, 204, 0.15);
   --brand-text: #0055cc;
   --brand-subtext: #4b5563;
@@ -977,14 +979,20 @@ body.light .project-card:hover {
     0 0 24px rgba(217, 70, 239, 0.12) !important;
 }
 
-/* Unified inner-card surface based on the Technical Skills cards. */
+/* Shared inner-card surface, matching the executive assessment cards. */
 .portfolio-description-card,
 .education-panel .edu-badge-capsule,
 #section-executive .metrics-grid li,
 #section-mercor > .glass-panel,
 #section-skills > .glass-panel,
-#section-projects .glass-panel {
-  background: #202126 !important;
+#section-projects .glass-panel,
+#section-mercor .mercor-grid li,
+#section-projects .card-list li {
+  background: var(--inner-card-bg) !important;
+}
+
+body:not(.light) #section-projects .delivery-projects-grid > .glass-panel {
+  background: var(--panel-bg) !important;
 }
 
 body.light .portfolio-description-card,
@@ -1224,6 +1232,10 @@ body.light #section-projects .glass-panel {
   border-color: rgba(217, 70, 239, 0.3) !important;
 }
 
+body:not(.light) .portfolio-link-card:is(.btn-projects, .btn-publications) {
+  background: var(--inner-card-bg) !important;
+}
+
 .portfolio-link-card::before {
   display: none;
 }
@@ -1437,6 +1449,13 @@ body.light #section-projects .glass-panel {
   display: grid;
   align-content: start;
   gap: 12px;
+  background: var(--inner-card-bg) !important;
+  border-color: var(--border-color) !important;
+}
+
+#section-skills > .skills-card:hover {
+  border-color: var(--accent-cyan) !important;
+  box-shadow: 0 20px 40px rgba(0, 209, 255, .15) !important;
 }
 
 #section-skills .card-icon-header {
@@ -1790,13 +1809,24 @@ body.light .mercor-grid li {
   line-height: 1.45;
 }
 
-#section-projects .card-list li::before { top: 12px; }
+#section-projects .card-list li::before {
+  content: none;
+}
 
 #section-projects .card-list li strong {
+  position: relative;
   display: block;
   margin-bottom: 3px;
   font-size: clamp(1.1rem, 1.65vw, 1.35rem);
   line-height: 1.25;
+}
+
+#section-projects .card-list li strong::before {
+  content: "▹";
+  position: absolute;
+  inset-inline-start: -1em;
+  top: 0;
+  color: var(--brand-text);
 }
 
 #section-projects .delivery-illustrated-item {
@@ -2017,6 +2047,17 @@ body.light .card-list li::before {
 body.light .mercor-premium-panel {
   background: linear-gradient(135deg, rgba(126, 34, 206, 0.04) 0%, rgba(192, 38, 211, 0.02) 100%) !important;
   border-color: rgba(126, 34, 206, 0.2) !important;
+}
+
+#section-mercor > .mercor-premium-panel,
+body.light #section-mercor > .mercor-premium-panel {
+  background: transparent !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+#section-mercor > .mercor-premium-panel:hover {
+  border-color: var(--accent-cyan) !important;
 }
 
 .mercor-tag-group {
@@ -3146,6 +3187,45 @@ body.light .consultancy-card {
 }
 
 /* Compact advisory and consultancy entry in the portfolio. */
+/* Keep all portfolio section links visible across preview widths. */
+@media (min-width: 901px) and (max-width: 1500px) {
+  body.portfolio-page .side-navigation {
+    gap: 5px !important;
+    overflow: visible !important;
+  }
+
+  body.portfolio-page .side-navigation a {
+    flex: 0 0 36px;
+    width: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  body.portfolio-page #main-navigation {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 40px;
+    gap: 4px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.portfolio-page #main-navigation a {
+    width: 100% !important;
+    min-width: 0;
+    height: 40px !important;
+  }
+
+  body.portfolio-page main.page-wrapper {
+    padding-top: 180px !important;
+  }
+
+  body.portfolio-page [id^="section-"],
+  body.portfolio-page #site-footer {
+    scroll-margin-top: 180px;
+  }
+}
+
 /* Complete logo tracks and mobile navigation. */
 .moving-banner:not(.technology-partners-banner) .marquee-content {
   animation-duration: 15s !important;
