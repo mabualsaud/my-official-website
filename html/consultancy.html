@@ -159,12 +159,13 @@
         </div>
         <label>Consultation Needs * <span lang="ar">تفاصيل الاستشارة — إلزامي</span><textarea name="details" rows="5" required placeholder="Describe your objectives and the assistance you need."></textarea></label>
         <button class="primary-action" type="submit"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Request a Paid Consultation <span lang="ar" dir="rtl">طلب استشارة مدفوعة</span></button>
-        <p class="form-note" id="form-status" aria-live="polite">The button prepares a message in your email application for you to send.</p>
+        <p class="form-note" id="form-status" role="status" aria-live="polite">Submit this form to send your request directly. | أرسلي طلبك مباشرة عبر النموذج.</p>
         <p class="form-note">Direct email: <a href="mailto:m.abualsaud@gmail.com">m.abualsaud@gmail.com</a></p>
       </form>
     </section>
   </main>
   <footer>© 2026 Eng. Mai Abu Al Saud · <a href="portfolio.html">Professional Portfolio</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
     const languageButtons = document.querySelectorAll(".language-switch [data-lang]");
     languageButtons.forEach((button) => {
@@ -176,21 +177,44 @@
       });
     });
 
-    document.getElementById("consultation-form").addEventListener("submit", (event) => {
+    const consultationForm = document.getElementById("consultation-form");
+    const consultationStatus = document.getElementById("form-status");
+    const consultationSubmit = consultationForm.querySelector('button[type="submit"]');
+
+    consultationForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      const subject = "Paid Consultation Inquiry – " + data.get("service");
-      const message = [
-        "Name: " + data.get("name"),
-        "Email: " + data.get("email"),
+      if (consultationSubmit.disabled) return;
+
+      const data = new FormData(consultationForm);
+      const comments = [
+        "Paid Consultation Request",
         "Organization: " + (data.get("organization") || "Individual"),
         "Service: " + data.get("service"),
         "",
         "Consultation needs:",
         data.get("details")
       ].join("\n");
-      document.getElementById("form-status").textContent = "Your email application will open with the prepared request. Please send the message to complete your inquiry.";
-      window.location.href = "mailto:m.abualsaud@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+
+      consultationSubmit.disabled = true;
+      consultationStatus.textContent = "Sending your request… | جارٍ إرسال طلبك…";
+
+      try {
+        await window.emailjs.send("service_qx0jb98", "template_11ubkyd", {
+          subject: "Paid Consultation Request — " + data.get("service"),
+          time: new Date().toISOString(),
+          name: data.get("name"),
+          email: data.get("email"),
+          address: "",
+          phone: "",
+          comments
+        }, { publicKey: "0dWIbzbT3wSua1oWG" });
+        consultationForm.reset();
+        consultationStatus.textContent = "Your consultation request was sent. | تم إرسال طلب الاستشارة.";
+      } catch {
+        consultationStatus.textContent = "The request could not be sent. Please try again or use the direct email below. | تعذّر إرسال الطلب. يرجى المحاولة مجددًا أو التواصل عبر البريد أدناه.";
+      } finally {
+        consultationSubmit.disabled = false;
+      }
     });
   </script>
 </body>
