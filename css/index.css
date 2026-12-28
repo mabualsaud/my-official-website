@@ -573,6 +573,13 @@ h1 {
   .gate-actions {
     grid-template-columns: 1fr;
   }
+
+  .gate-actions .explore-button,
+  .gate-actions .site-map-button,
+  .publications-link {
+    font-size: 1.05rem;
+    letter-spacing: .06em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
