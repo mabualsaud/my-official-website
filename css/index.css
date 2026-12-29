@@ -466,15 +466,10 @@ h1 {
     letter-spacing: 0.2em;
   }
 
-  h1 {
-    font-size: clamp(2.35rem, 11.5vw, 4.4rem);
-    line-height: 1.06;
-    white-space: normal;
-  }
-
   #portfolio-owner {
     width: 100%;
     font-size: clamp(2.35rem, 11.5vw, 4.4rem);
+    line-height: 1.06;
     white-space: normal;
     text-wrap: balance;
   }
