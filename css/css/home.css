@@ -2289,10 +2289,9 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
   }
 
   .hero-portfolio-button {
-    width: min(100%, 300px);
-    padding: 8px 14px;
-    min-height: 44px;
-    font-weight: 600;
+    width: min(100%, 330px);
+    padding: 12px 14px;
+    min-height: 52px;
     margin: 0 auto;
     font-size: 15px;
     box-sizing: border-box;
