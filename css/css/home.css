@@ -2118,10 +2118,6 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
     padding-bottom: 42px;
   }
 
-  .home-hero .hero-introduction {
-    max-width: min(100%, 450px);
-    margin-top: 14px;
-  }
 }
 
 /* Keep the official website heading balanced on wide screens. */
@@ -2132,21 +2128,21 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
 }
 
 .home-hero .hero-introduction {
+  width: 100%;
   max-width: 950px;
-  font-size: clamp(17px, 1.45vw, 20px);
-  opacity: 0.94;
+  font-size: clamp(18px, 4.1vw, 24px) !important;
+  font-weight: 600;
+  line-height: 1.45;
+  opacity: 1;
+  text-wrap: balance;
+  margin: 16px auto 14px !important;
 }
 
 .home-hero .hero-introduction .hero-intro-ar {
-  font-size: 0.97em;
-  font-weight: 500;
-  margin-top: 10px;
-}
-
-@media (max-width: 700px) {
-  .home-hero .hero-introduction {
-    font-size: 15px !important;
-  }
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-top: 8px;
 }
 
 /* Personal identity in the Home hero. */
@@ -2228,6 +2224,30 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
   border-top: 0;
 }
 
+@keyframes portfolio-button-shine {
+  0%, 12% { transform: translateX(-110%) skewX(-20deg); }
+  88%, 100% { transform: translateX(410%) skewX(-20deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portfolio-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero-portfolio-button::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 26%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff7cd99, transparent);
+    animation: portfolio-button-shine 2s ease-in-out infinite alternate;
+  }
+}
+
 /* Compact mobile layout for the personal home page. */
 @media (max-width: 700px) {
   .home-page .side-navigation {
@@ -2283,17 +2303,15 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
   }
 
   .home-hero .hero-introduction {
-    font-size: 15px !important;
-    line-height: 1.6;
-    margin: 12px auto 18px !important;
+    max-width: 540px;
   }
 
   .hero-portfolio-button {
-    width: min(100%, 330px);
+    width: min(100%, 370px);
     padding: 12px 14px;
     min-height: 52px;
     margin: 0 auto;
-    font-size: 15px;
+    font-size: clamp(15px, 3.1vw, 18px);
     box-sizing: border-box;
   }
 
@@ -2345,19 +2363,58 @@ MEDICINE MEETS SOFTWARE | FEATURED STORY
     overflow-wrap: normal;
   }
 
-  .about-section-header .section-title {
-    font-size: 25px !important;
-    line-height: 1.4;
+  .home-page :is(.about-section, .events-section, .consultancy-entry, .registration-section) {
+    padding: 12px !important;
   }
 
-  .about-card,
-  .event-card {
-    padding: 16px;
+  .about-section-header {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .about-section-header .section-title {
+    font-size: clamp(18px, 3.7vw, 25px) !important;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .about-section-header .about-language-switch {
+    padding: 2px;
+  }
+
+  .about-section-header button {
+    min-height: 40px;
+    padding: 6px 14px;
+  }
+
+  .about-grid, .events-grid {
+    gap: 10px;
+  }
+
+  .about-card, .event-card {
+    padding: 12px;
+  }
+
+  .about-card h3, .event-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .about-card p, .event-card p {
+    line-height: 1.5;
+  }
+
+  .about-card p {
+    font-size: clamp(15px, 2.86vw, 16px);
+  }
+
+  .about-card p:not(:last-child) {
+    margin-bottom: 8px;
   }
 
   .bridge-story-card {
-    gap: 20px;
-    padding: 18px;
+    gap: 14px;
+    padding: 14px;
   }
 }
 

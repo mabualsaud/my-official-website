@@ -1131,8 +1131,8 @@ body.light .hero h1 small {
   }
 
   .hero {
-    min-height:calc(100svh - 68px);
-    padding:60px 0 90px
+    min-height:auto;
+    padding:48px 0 56px
   }
 
   h1 {

@@ -632,32 +632,34 @@ Static inside the normal page flow so it never follows the user while scrolling.
 
 @media (max-width: 700px) {
   body{
-    padding:20px 12px 24px;
+    padding:12px 12px 24px;
   }
 
   .top-header{
-    flex-direction:column;
-    justify-content:center;
-    gap:16px;
+    gap:10px;
     width:100%;
-    margin:0 auto 18px;
-    padding:18px 16px;
+    margin:0 auto 10px;
+    padding:9px 12px;
+    border-radius:14px;
   }
 
   .top-header .page-return{
     display:flex;
     justify-content:center;
-    width:100%;
+    width:auto;
     max-width:100%;
     margin:0;
-    padding:10px 14px;
+    min-height:42px;
+    padding:8px 12px;
+    white-space:normal;
+    border-radius:9px;
     font-size:.78rem;
     text-align:center;
   }
 
   .top-header .university-brand{
-    width:min(100%,320px);
-    margin:0 auto;
+    flex:0 0 min(36%, 154px);
+    margin:0;
   }
 
   .module-navigation-wrapper{
@@ -665,7 +667,7 @@ Static inside the normal page flow so it never follows the user while scrolling.
     display:flex;
     justify-content:center;
     width:100%;
-    margin:0 auto 18px;
+    margin:0 auto 6px;
   }
 
   .module-menu-toggle{
@@ -759,30 +761,33 @@ Static inside the normal page flow so it never follows the user while scrolling.
   }
 
   .main-header{
-    margin:0 auto 34px;
+    margin:0 auto 18px;
   }
 
   .hero-content{
-    padding:24px 8px 34px;
+    padding:6px 4px;
   }
 
   .hero-content h1{
-    font-size:clamp(2rem,8vw,2.9rem);
-    line-height:1.05;
+    font-size:clamp(1.55rem,6vw,2.3rem);
+    line-height:1.12;
+    margin:0;
+    text-wrap:balance;
     letter-spacing:-.4px;
     white-space:normal;
   }
 
   .subtitle{
-    margin-top:15px;
-    font-size:1rem;
+    margin-top:8px;
+    font-size:.9rem;
     letter-spacing:1px;
     line-height:1.45;
   }
 
   .module-card{
     width:100%;
-    padding:22px 16px;
+    padding:16px 14px;
+    margin-bottom:18px;
     overflow:hidden;
     border-radius:18px;
   }
@@ -792,21 +797,72 @@ Static inside the normal page flow so it never follows the user while scrolling.
     overflow-wrap:anywhere;
   }
 
+  .module-card h2{
+    margin:0;
+    font-size:clamp(1.1rem,3.6vw,1.35rem);
+    line-height:1.3;
+  }
+
+  .module-subheading{
+    margin:18px 0 10px;
+    font-size:1.05rem;
+  }
+
   .notebook-grid{
-    grid-template-columns:minmax(0,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:10px;
+  }
+
+  .notebook-card{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    min-width:0;
+    padding:12px;
+    border-radius:10px;
+    overflow-wrap:anywhere;
+  }
+
+  .notebook-card h4{
+    font-size:.94rem;
+    line-height:1.35;
+  }
+
+  .notebook-card > .btn-code{
+    margin-top:auto;
+    max-width:100%;
+    white-space:normal;
+    text-align:center;
+    padding:10px 12px;
   }
 
   .question-card{
-    align-items:flex-start;
-    flex-direction:column;
-    gap:18px;
-    padding:20px;
+    gap:12px;
+    padding:14px;
+    margin:14px 0;
+    border-radius:10px;
   }
 
   .question-card a{
-    width:100%;
+    flex-shrink:0;
+    padding:10px 12px;
+    font-size:.9rem;
     text-align:center;
   }
+}
+
+@media (max-width: 450px) {
+  .question-card{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .notebook-card{padding:10px 8px}
+  .notebook-card h4{font-size:.875rem}
+}
+
+@media (max-width: 359px) {
+  .notebook-grid{grid-template-columns:1fr}
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1131,12 +1131,12 @@ body.light .hero h1 small {
   }
 
   .hero {
-    min-height:calc(100svh - 68px);
-    padding:60px 0 90px
+    min-height:auto;
+    padding:48px 0 56px
   }
 
   h1 {
-    font-size:clamp(2.45rem,13vw,4.4rem);
+    font-size:clamp(2rem,10.8vw,4.4rem);
     line-height:.92
   }
 

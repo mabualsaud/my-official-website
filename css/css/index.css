@@ -570,6 +570,18 @@ h1 {
 }
 
 @media (max-width: 560px) {
+  .official-arabic-line {
+    font-size: 3.8vw;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .arabic-owner {
+    display: block;
+    font-size: 6.1vw;
+    color: #ffe89d;
+  }
+
   .gate-actions {
     grid-template-columns: 1fr;
   }

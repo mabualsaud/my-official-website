@@ -905,8 +905,91 @@ body.light .msc-study-area {
   background: rgba(0, 0, 0, 0.02);
 }
 @media (max-width: 700px) {
+  #msc-assignments {
+    padding: 22px 18px;
+  }
+
+  #msc-assignments h3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  #msc-assignments .title-text {
+    display: block;
+    line-height: 1.3;
+    font-size: clamp(16px, 3.7vw, 22px);
+  }
+
+  #msc-assignments .project-date {
+    vertical-align: middle;
+    padding: 3px 7px;
+    letter-spacing: 0;
+  }
+
+  #msc-assignments .card-title-logo {
+    width: clamp(42px, 10vw, 64px);
+    height: auto;
+    margin: 0;
+    object-fit: contain;
+  }
+
+  #msc-assignments p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+
   .msc-study-areas {
-    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .msc-study-area {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .msc-study-area h4 {
+    line-height: 1.35;
+    letter-spacing: .3px;
+    margin-bottom: 7px;
+  }
+
+  .msc-study-tags {
+    gap: 5px;
+  }
+
+  .msc-study-tags span {
+    padding: 4px 7px;
+    overflow-wrap: anywhere;
+  }
+
+  #msc-assignments .project-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .project-card .project-actions a,
+  .project-card .family-portfolio-link {
+    align-self: stretch;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px !important;
+    gap: 6px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: normal;
+    letter-spacing: .2px;
+    line-height: 1.3;
+    box-sizing: border-box;
   }
 }
 
@@ -1838,32 +1921,54 @@ body.light .gallery-item {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .project-navigation {
-    width: calc(100vw - 24px);
-    padding: 6px 8px;
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
     border-radius: 14px;
   }
 
-  .project-navigation a {
-    width: auto;
-    padding: 12px 13px 14px;
-  }
-
-  .project-navigation-list {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .project-navigation-list::-webkit-scrollbar {
+  .project-nav-arrow {
     display: none;
   }
 
-  .projects-intro {
-    padding: 58px 0 32px;
+  .project-navigation .project-navigation-list,
+  .project-navigation:has(.project-nav-arrow:not([hidden])) .project-navigation-list {
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    overflow: visible;
+    touch-action: auto;
+    cursor: default;
   }
+
+  .project-navigation-list li {
+    flex: 0 0 calc((100% - 12px) / 3);
+    min-width: 0;
+    align-items: stretch;
+  }
+
+  .project-navigation a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 460px) {
+  .project-navigation-list li {
+    flex-basis: calc((100% - 6px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
   .projects-intro h2 {
     font-size: clamp(28px, 8.4vw, 42px);
     letter-spacing: 1px;
@@ -1932,12 +2037,25 @@ FINAL PROJECTS MOBILE TITLE SCALE
     overflow-wrap: normal !important;
   }
   .projects-hero {
-    width: calc(100% - 28px) !important;
-    padding: 26px 18px !important;
+    width: 100%;
+    padding: 20px clamp(14px, 4vw, 24px);
+    text-align: left;
+    border-radius: 18px;
   }
-  .projects-hero h2 {
-    font-size: clamp(1.55rem, 7vw, 2rem) !important;
-    line-height: 1.12 !important;
+  #project-overview h2 {
+    font-size: clamp(1.125rem, 4.7vw, 1.875rem) !important;
+    line-height: 1.18 !important;
+    letter-spacing: 0;
+    text-wrap: balance;
+    margin-bottom: 12px;
+  }
+  .projects-hero p {
+    font-size: clamp(15px, 3vw, 17px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .projects-hero .hero-responsive {
+    white-space: nowrap;
   }
 }
 
@@ -2056,7 +2174,7 @@ FINAL MOBILE HEADER — MATCH PUBLICATION ARTICLES STRUCTURE
   }
 
   .projects-intro {
-    padding-top: 54px !important;
+    padding-top: 20px !important;
   }
 }
 

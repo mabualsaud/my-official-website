@@ -694,6 +694,7 @@ CSS LIGHTBOX
   }
 
   footer {
+    box-sizing: border-box;
     padding: 30px 15px !important;
   }
   .copyright {
@@ -1143,6 +1144,13 @@ body.light .dxa-header-controls {
 }
 
 @media (max-width: 600px) {
+  .main-header,
+  .dxa-header-controls,
+  .dxa-header-controls .brand-logos {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
   .main-header {
     padding: 22px 12px 14px;
   }
