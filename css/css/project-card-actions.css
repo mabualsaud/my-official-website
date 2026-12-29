@@ -1,0 +1,51 @@
+.project-card :is(.launch-btn, .github-link, .family-portfolio-link) {
+  outline: 1px solid rgba(148, 191, 250, .72);
+  outline-offset: 3px;
+  transition: none !important;
+  animation: none !important;
+}
+
+.project-card .btn-healthcare {
+  color: #071012 !important;
+  background: linear-gradient(105deg, #f0c96b, #19d9e8) !important;
+}
+
+.project-card .btn-ai-portfolio {
+  color: #fff !important;
+  background: linear-gradient(105deg, #d8b4fe, #6d28d9) !important;
+}
+
+.project-card .family-portfolio-link {
+  color: #071014;
+  background: var(--family-card-accent);
+}
+
+/* AI project cards use their existing accent colors at rest. */
+.project-card:is(.card-research, .card-ai, .card-agent-sec) .launch-btn:not(.btn-cpip, .btn-patent) {
+  background: linear-gradient(105deg, var(--accent), var(--accent2));
+  color: #07090a;
+}
+
+.project-card:is(.card-research, .card-ai, .card-agent-sec) .github-link,
+.project-card:is(.card-research, .card-ai, .card-agent-sec) .github-link:hover {
+  color: var(--accent);
+}
+
+.project-card :is(.launch-btn, .github-link, .family-portfolio-link):focus-visible {
+  outline: 2px solid #a8ccff;
+  outline-offset: 4px;
+}
+
+.project-card :is(.launch-btn, .github-link, .family-portfolio-link):hover {
+  transform: none !important;
+  translate: none !important;
+  gap: 11px !important;
+}
+
+.project-card :is(.launch-btn, .github-link, .family-portfolio-link) i {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+
