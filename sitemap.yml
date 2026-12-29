@@ -1,0 +1,62 @@
+name: Update portfolio sitemap
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: portfolio-sitemap
+  cancel-in-progress: false
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate sitemap from published pages
+        run: |
+          node <<'NODE'
+          const {execFileSync} = require('node:child_process');
+          const fs = require('node:fs');
+          const git = (...args) => execFileSync('git', args, {encoding:'utf8'});
+          const base = 'https://mabualsaud.github.io/my-official-website/';
+          function generate(files, read, modified) {
+            const pages = new Map();
+            for (const file of files) {
+              if (!/^(?:index\.html|cpip\/index\.html|(?:html|projects)\/.+\.html?|[^/]+\.html?)$/i.test(file)) continue;
+              if (/(?:^|\/)[._]|^google\w+\.html$|(?:^|[-./_])(?:draft|preview|test|private|backup)(?:[-./_]|$)/i.test(file)) continue;
+              const head = read(file).split(/<\/head>/i)[0];
+              if (/<meta\b[^>]*(?:noindex|http-equiv\s*=\s*["']?refresh)/i.test(head)) continue;
+              const url = base + file.replace(/^index\.html$/, '').split('/').map(encodeURIComponent).join('/');
+              const date = modified(file);
+              if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw Error(file);
+              pages.set(url, date);
+            }
+            if (!pages.has(base)) throw Error('Missing homepage');
+            const rows = [...pages].sort().map(([url,date]) =>
+              '  <url><loc>'+url+'</loc><lastmod>'+date+'</lastmod></url>');
+            return ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...rows,'</urlset>',''].join('\n');
+          }
+          const xml = generate(git('ls-files','-z').split('\0'),
+            file => fs.readFileSync(file,'utf8'),
+            file => git('log','-1','--format=%cs','--',file).trim());
+          fs.writeFileSync('sitemap.xml', xml);
+          NODE
+      - name: Save changes and request a Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- sitemap.xml
+          if ! git diff --cached --quiet -- sitemap.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update portfolio sitemap" -- sitemap.xml
+            git push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
