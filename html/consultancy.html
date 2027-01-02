@@ -3,41 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script>
-      (() => {
-        const iPad = /iPad/.test(navigator.userAgent) ||
-          (/Mac/.test(navigator.platform + navigator.userAgent) && navigator.maxTouchPoints > 1);
-        if (!iPad) return;
-      
-        const viewport = document.querySelector('meta[name="viewport"]');
-        const desktopWidth = 1440;
-        document.documentElement.style.webkitTextSizeAdjust = "100%";
-      
-        function fit(width) {
-          const scale = Math.min(1, width / desktopWidth);
-          viewport.content = "width=" + desktopWidth + ", initial-scale=" + scale;
-        }
-      
-        // Read the window while the original viewport still uses device-width.
-        fit(window.innerWidth || screen.width);
-        window.addEventListener("orientationchange", () => {
-          const landscape = Math.abs(window.orientation) === 90;
-          fit(landscape ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height));
-        });
-      })();
-    </script>
-  <title>Expert Advisory &amp; Strategic Consultancy | Mai Abu Al Saud</title>
+    
+  <title>Advisory &amp; Consultancy | MAI Architecture</title>
   <meta name="description" content="Explore paid professional advisory and strategic consultancy services in AI, digital transformation, software engineering, healthcare, leadership, governance and professional development.">
-  <link rel="canonical" href="https://mabualsaud.github.io/my-official-website/html/consultancy.html">
+  <link rel="canonical" href="https://mai-architecture.net/html/consultancy.html">
   <link rel="icon" type="image/png" href="../index.images/favicon2.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../css/consultancy.css">
+  <link rel="stylesheet" href="../css/navigation.css">
+  <link rel="stylesheet" href="../css/site-nav.css">
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mabualsaud.github.io/my-official-website/html/consultancy.html" />
+    <meta property="og:url" content="https://mai-architecture.net/html/consultancy.html" />
     <meta property="og:title" content="Expert Advisory &amp; Strategic Consultancy | Eng. Mai Abu Al Saud" />
     <meta property="og:description" content="Explore paid professional advisory and strategic consultancy services in AI, digital transformation, software engineering, healthcare, leadership, governance and professional development." />
     <meta property="og:image" content="https://mabualsaud.github.io/my-official-website/index.images/share-consultancy.png" />
@@ -45,24 +25,51 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Expert Advisory &amp; Strategic Consultancy by Eng. Mai Abu Al Saud" />
-  </head>
+  <link rel="stylesheet" href="../css/brand-header.css"><link rel="stylesheet" href="../css/footer.css"></head>
 <body>
-  <header class="site-navigation">
-    <a class="brand" href="portfolio.html">Eng. Mai Abu Al Saud</a>
-    <nav aria-label="Main navigation">
-      <a href="home.html">Home</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="articles.html">Publication Articles</a>
-      <a href="#consultation-request" class="nav-request">Request a Consultation</a>
-    </nav>
+  <nav class="site-nav consultancy-nav" aria-label="Main navigation" dir="ltr">
+    <a class="nav-back" href="services.html"><span class="nav-icon" aria-hidden="true"></span><span>Choose a Service</span></a>
+    <button class="menu-toggle" type="button" aria-controls="site-links" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <div id="site-links">
+      <a class="engineer-intro-link" href="#engineer-intro" aria-current="location">About the Engineer</a>
+      <a class="consultancy-services-link" href="#services-title">Consultancy Services</a>
+      <a class="request-nav" href="#consultation-request">Request a Consultation</a>
+    </div>
+    <a class="whatsapp" href="https://wa.me/966547221799" target="_blank" rel="noopener noreferrer" title="WhatsApp · 0547221799"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Contact Us</span></a>
+</nav><header class="home-header">
+
+    <div class="title-row">
+      
+
+      <h1 class="page-title" id="consultancy-title">Advisory &amp; Consultancy</h1>
+    </div>
+    <div class="glass-header">
+
+      <div class="header-brand">
+
+        <img
+          src="../images/log.jpeg"
+          alt="MAI Architecture"
+          class="header-logo"
+        >
+      </div>
+
+      <div class="header-skyline">
+        <img
+          src="../images/riyadh-night.png"
+          alt="MAI Web Architecture Skyline"
+        >
+      </div>
+
+    </div>
   </header>
   <main>
-    <section class="consultancy-hero" aria-labelledby="consultancy-title">
-      <div class="hero-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
-      <h1 id="consultancy-title">Expert Advisory &amp; Strategic Consultancy</h1>
-      <p class="arabic-title" lang="ar" dir="rtl">الاستشارات المهنية والاستراتيجية</p>
+    <section id="engineer-intro" class="consultancy-hero" aria-labelledby="consultancy-title">
       <p class="hero-name">Eng. Mai Abdullah Hassan Abu Al Saud</p>
       <p lang="ar" dir="rtl" class="hero-name">م. مي عبدالله حسن أبو السعود</p>
+      <a class="profile-link" href="https://mabualsaud.github.io/my-official-website/index.html" target="_blank" rel="noopener noreferrer"><span>Explore My Professional Profile</span> <span aria-hidden="true">↗</span></a>
       <p class="hero-description">Professional and strategic consultancy services based on my multidisciplinary expertise, offering paid consultations to individuals, businesses, and organizations.</p>
       <p class="hero-description" lang="ar" dir="rtl">خدمات استشارية مهنية واستراتيجية تستند إلى خبراتي متعددة التخصصات، لتقديم استشارات مدفوعة للأفراد والشركات والمؤسسات.</p>
       <a class="primary-action" href="#consultation-request">Request a Consultation <span lang="ar" dir="rtl">طلب استشارة</span> <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
@@ -71,10 +78,7 @@
     <section class="services" aria-labelledby="services-title">
       <div class="section-heading">
         <h2 id="services-title">Consultancy Services <span lang="ar" dir="rtl">الخدمات الاستشارية</span></h2>
-        <div class="language-switch" role="group" aria-label="Services language">
-          <button type="button" data-lang="en" aria-pressed="true" aria-controls="services-en">English</button>
-          <button type="button" data-lang="ar" lang="ar" aria-pressed="false" aria-controls="services-ar">العربية</button>
-        </div>
+        
       </div>
       <div class="consultancy-grid" id="services-en" lang="en" dir="ltr">
           <article class="consultancy-card">
@@ -197,19 +201,67 @@
       </form>
     </section>
   </main>
-  <footer>© 2026 Eng. Mai Abu Al Saud · <a href="portfolio.html">Professional Portfolio</a></footer>
+  <footer class="site-footer" dir="ltr" lang="en"><span>© 2027 MAI Architecture. All Rights Reserved.</span><span>Designed &amp; Developed by <a href="https://mabualsaud.github.io/my-official-website/index.html" target="_blank" rel="noopener noreferrer">Eng. Mai Abdullah Abu Al Saud</a></span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
-    const languageButtons = document.querySelectorAll(".language-switch [data-lang]");
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const language = button.dataset.lang;
-        languageButtons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.lang === language)));
-        document.getElementById("services-en").hidden = language !== "en";
-        document.getElementById("services-ar").hidden = language !== "ar";
+    
+    const ar = new URLSearchParams(location.search).get('lang') === 'ar';
+    const root = document.documentElement;
+    if (ar) document.querySelector('.profile-link span').textContent = 'تعرّف على خبراتي المهنية';
+    root.lang = ar ? 'ar' : 'en';
+    root.dir = ar ? 'rtl' : 'ltr';
+    document.querySelector('.nav-back').search = '?lang=' + root.lang;
+    document.querySelector('.consultancy-nav').setAttribute('aria-label', ar ? 'التنقل الرئيسي' : 'Main navigation');
+    document.querySelector('#services-en').hidden = ar;
+    document.querySelector('#services-ar').hidden = !ar;
+    if (ar) {
+      const title = 'الاستشارات المهنية والاستراتيجية';
+      document.title = title + ' | MAI Architecture';
+      document.querySelector('h1').textContent = title;
+      document.querySelector('.nav-back span:last-child').textContent = 'اختر الخدمة';
+      document.querySelector('.whatsapp span').textContent = 'تواصل معنا';
+      document.querySelector('.engineer-intro-link').textContent = 'نبذة عن المهندسة';
+      document.querySelector('.consultancy-services-link').textContent = 'خدماتنا';
+      document.querySelector('.request-nav').textContent = 'طلب استشارة';
+      document.querySelector('.menu-toggle').setAttribute('aria-label', 'القائمة');
+      document.querySelector('textarea').placeholder = 'وضّح أهدافك ونوع المساعدة المطلوبة.';
+      document.querySelector('.form-note:last-child').firstChild.data = 'البريد المباشر ';
+      const headings = document.querySelectorAll('#services-ar h3');
+      document.querySelectorAll('option').forEach((option,i)=>{
+        option.value = option.value;
+        option.textContent = i ? headings[i-1].textContent : 'اختر الخدمة';
       });
+    } else document.querySelector('option').textContent = 'Select a service';
+    const nav = document.querySelector('.consultancy-nav');
+    const menuToggle = nav.querySelector('.menu-toggle');
+    const closeMenu = () => menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', String(menuToggle.getAttribute('aria-expanded') !== 'true'));
     });
-
+    const navigationLinks = [...nav.querySelectorAll('#site-links a')];
+    navigationLinks.forEach(link => link.addEventListener('click', () => {
+      navigationLinks.forEach(item => item.removeAttribute('aria-current'));
+      link.setAttribute('aria-current', 'location');
+      closeMenu();
+    }));
+    document.addEventListener('click', event => {
+      if (!nav.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+    document.querySelectorAll('main p[lang="ar"]').forEach(p => (ar ? p.previousElementSibling : p).remove());
+    document.querySelectorAll('main span[lang="ar"]').forEach(span=>{
+      if (!ar) return span.remove();
+      for (const node of [...span.parentNode.childNodes]) {
+        if (node.nodeType === 3) node.remove();
+      }
+      span.replaceWith(span.textContent);
+    });
+    document.querySelector('#form-status').textContent = '';
     const consultationForm = document.getElementById("consultation-form");
     const consultationStatus = document.getElementById("form-status");
     const consultationSubmit = consultationForm.querySelector('button[type="submit"]');
@@ -229,7 +281,7 @@
       ].join("\n");
 
       consultationSubmit.disabled = true;
-      consultationStatus.textContent = "Sending your request… | جارٍ إرسال طلبك…";
+      consultationStatus.textContent = ar ? "جارٍ إرسال طلبك…" : "Sending your request…";
 
       try {
         await window.emailjs.send("service_qx0jb98", "template_11ubkyd", {
@@ -242,9 +294,9 @@
           comments
         }, { publicKey: "0dWIbzbT3wSua1oWG" });
         consultationForm.reset();
-        consultationStatus.textContent = "Your consultation request was sent. | تم إرسال طلب الاستشارة.";
+        consultationStatus.textContent = ar ? "تم إرسال طلب الاستشارة." : "Your consultation request was sent.";
       } catch {
-        consultationStatus.textContent = "The request could not be sent. Please try again or use the direct email below. | تعذّر إرسال الطلب. يرجى المحاولة مجددًا أو التواصل عبر البريد أدناه.";
+        consultationStatus.textContent = ar ? "تعذّر إرسال الطلب. يرجى المحاولة مجددًا أو التواصل عبر البريد أدناه." : "The request could not be sent. Please try again or use the direct email below.";
       } finally {
         consultationSubmit.disabled = false;
       }
