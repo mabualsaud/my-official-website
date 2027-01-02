@@ -75,7 +75,7 @@
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700;800;900&amp;display=swap" />
-    <link rel="stylesheet" href="../css/portfolio.css?v=executive-metrics-pairs" />
+    <link rel="stylesheet" href="../css/portfolio.css?v=web-menu-4" />
     <link rel="stylesheet" href="../css/site-footer.css" />
   
     <meta property="og:type" content="website" />
@@ -99,36 +99,28 @@
          5. PROJECT PAGES NAVIGATION MENU
     ========================================================= -->
 
-    <aside class="semantic-structure" aria-label="Website navigation">
-      <div class="site-pages-navigation">
-        <details class="site-pages-menu">
-          <summary aria-label="Open website menu">
-            <i class="fa-regular fa-compass" aria-hidden="true"></i>
-            <span>Explore Website</span>
-            <i class="fa-solid fa-chevron-down menu-chevron" aria-hidden="true"></i>
-          </summary>
-
-          <nav aria-label="Website pages">
-            <ul class="site-pages-list">
-              <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Website Entrance </a></li>
-              <li><a href="home.html"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website Home </a></li>
-              <li><a href="portfolio.html" aria-current="page"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Portfolio </a></li>
-              <li><a href="https://mabualsaud.github.io/Mai-Abu-Al-Saud-Professional-Digital-Channel-/index.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Published Articles </a></li>
-              <li><a href="achievements.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications </a></li>
-              <li><a href="consultancy.html"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Consulting Services </a></li>
-              <li class="project-pages-group">
-                <a class="project-pages-parent" href="projects.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Research &amp; Projects </a>
-                <ul class="project-pages-submenu" aria-label="Research and project pages">
-                  <li><a href="nuclear-medicine-projects.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Healthcare &amp; Nuclear Medicine </a></li>
-                  <li><a href="artificial-intelligence-projects.html"><i class="fa-solid fa-brain" aria-hidden="true"></i> Artificial Intelligence Projects </a></li>
-                  <li><a href="modules.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MSc Software Engineering </a></li>
-                </ul>
-              </li>
-            </ul>
-          </nav>
-        </details>
-      </div>
-    </aside>
+    <nav class="web-menu" aria-label="Website pages">
+      <button type="button" aria-label="Website menu" aria-expanded="false" aria-controls="website-links">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <ul id="website-links" class="web-links">
+        <li><a href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Entrance </a></li>
+        <li><a href="home.html"><i class="fa-solid fa-globe" aria-hidden="true"></i> Home </a></li>
+        <li><a href="portfolio.html" aria-current="page"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Portfolio </a></li>
+        <li><a href="https://mabualsaud.github.io/Mai-Abu-Al-Saud-Professional-Digital-Channel-/index.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Articles </a></li>
+        <li><a href="achievements.html"><i class="fa-solid fa-award" aria-hidden="true"></i> Certifications </a></li>
+        <li><a href="consultancy.html"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Consulting </a></li>
+        <li class="web-projects">
+          <a class="web-overview" href="projects.html"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Research &amp; Projects </a>
+          <button type="button" aria-label="Project categories" aria-expanded="false" aria-controls="project-links"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+          <ul id="project-links" aria-label="Research and project pages">
+            <li><a href="nuclear-medicine-projects.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Healthcare &amp; Nuclear Medicine </a></li>
+            <li><a href="artificial-intelligence-projects.html"><i class="fa-solid fa-brain" aria-hidden="true"></i> Artificial Intelligence Projects </a></li>
+            <li><a href="modules.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> MSc Software Engineering </a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
 
     <!-- =========================================================
          6. PORTFOLIO SECTION NAVIGATION
@@ -666,6 +658,6 @@
          10. SCRIPTS
     ========================================================= -->
 
-    <script id="page-interaction-script" src="../js/portfolio.js"></script>
+    <script id="page-interaction-script" src="../js/portfolio.js?v=web-menu"></script>
   </body>
 </html>
