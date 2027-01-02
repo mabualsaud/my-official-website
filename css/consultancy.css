@@ -49,6 +49,7 @@ textarea { resize: vertical; }
 .form-note { font-size: 15px; margin-bottom: 0; }
 footer { padding: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 15px; }
 @media(max-width: 700px) {
+  .site-nav { flex-wrap: wrap; gap: 10px; min-height: 60px; padding: 8px 14px; }
   main { padding: 24px 14px 44px; }
   .consultancy-grid, .form-grid { grid-template-columns: 1fr; }
   .consultancy-card { padding: 19px; }
